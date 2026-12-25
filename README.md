@@ -1,24 +1,24 @@
-# Big Tech UI Designer
+# Mensura
 
-A skill that makes coding agents follow published UI guidelines: hierarchy, spacing, alignment, type sizes, control sizes, contrast and phone layout.
+**UI guidelines from Apple, Google, Microsoft, IBM, Atlassian and Ant, measured on your real page.**
 
-The rules come from Apple, Google, Microsoft, IBM, Atlassian and Ant. The agent picks one system that fits your project, writes the rules into your repo, then **measures the rendered page** against them.
+Mensura (Latin for "measurement") is a skill that makes coding agents follow published rules for hierarchy, spacing, alignment, type sizes, control sizes, contrast and phone layout. The agent picks one system that fits your project, writes the rules into your repo, then **measures the rendered page** against them.
 
 It works on structure, not style. It won't restyle your pages: colours, fonts, images and wording stay as they are, except text too pale to read.
 
-[![Hierarchy, spacing, alignment and contrast measured on two pages, before and after](docs/media/guidelines.gif)](https://cdn.jsdelivr.net/gh/yanmcs/big-tech-ui-designer@c1a9f688dcff382d690326999617ed99ab3db6c6/docs/media/guidelines.mp4)
+[![Hierarchy, spacing, alignment and contrast measured on two pages, before and after](docs/media/guidelines.gif)](https://cdn.jsdelivr.net/gh/yanmcs/mensura@c1a9f688dcff382d690326999617ed99ab3db6c6/docs/media/guidelines.mp4)
 
-<sub>Measured on two sample pages, before and after one request each. [Watch as video](https://cdn.jsdelivr.net/gh/yanmcs/big-tech-ui-designer@c1a9f688dcff382d690326999617ed99ab3db6c6/docs/media/guidelines.mp4)</sub>
+<sub>Measured on two sample pages, before and after one request each. [Watch as video](https://cdn.jsdelivr.net/gh/yanmcs/mensura@c1a9f688dcff382d690326999617ed99ab3db6c6/docs/media/guidelines.mp4)</sub>
 
 [Install](#install) · [What it can do](#what-it-can-do) · [What you can ask](#what-you-can-ask) · [The guidelines, measured](#the-guidelines-measured) · [Sample answers](#sample-answers) · [How it works](#how-it-works) · [Page checker](#the-page-checker) · [Sources](#where-the-numbers-come-from)
 
 ## Install
 
 ```bash
-npx skills add yanmcs/big-tech-ui-designer
+npx skills add yanmcs/mensura
 ```
 
-The [`skills`](https://github.com/vercel-labs/skills) installer asks which agents to install for. To do it by hand, copy the folder `skills/big-tech-ui-designer` to where your agent looks for skills:
+The [`skills`](https://github.com/vercel-labs/skills) installer asks which agents to install for. To do it by hand, copy the folder `skills/mensura` to where your agent looks for skills:
 
 | Agent | In one project | For all projects |
 | --- | --- | --- |
@@ -84,9 +84,9 @@ If it doesn't start, name it. Codex CLI chooses skills by name only by default, 
 
 | Agent | Type |
 | --- | --- |
-| Claude Code | `/big-tech-ui-designer audit the checkout page` |
-| Codex | `$big-tech-ui-designer audit the checkout page` |
-| Antigravity | `/big-tech-ui-designer audit the checkout page` |
+| Claude Code | `/mensura audit the checkout page` |
+| Codex | `$mensura audit the checkout page` |
+| Antigravity | `/mensura audit the checkout page` |
 
 ## The guidelines, measured
 
@@ -173,12 +173,12 @@ Results vary from run to run, and a strong model already knows many of these rul
 The skill includes a checker you can also run yourself. It has no dependencies: it needs Node 22 or later and Chrome, Chromium or Edge.
 
 ```bash
-node skills/big-tech-ui-designer/scripts/check.mjs http://localhost:3000
+node skills/mensura/scripts/check.mjs http://localhost:3000
 ```
 
-[![The checker lists 20 findings on the old orders page, then none on the fixed one](docs/media/checker.gif)](https://cdn.jsdelivr.net/gh/yanmcs/big-tech-ui-designer@main/docs/media/checker.mp4)
+[![The checker lists 20 findings on the old orders page, then none on the fixed one](docs/media/checker.gif)](https://cdn.jsdelivr.net/gh/yanmcs/mensura@04d61c80fb9b2c489775aa24176025bafd6b15f6/docs/media/checker.mp4)
 
-<sub>Its real output on the [orders page](examples/orders), at phone width: 20 findings before, none after. [Watch as video](https://cdn.jsdelivr.net/gh/yanmcs/big-tech-ui-designer@main/docs/media/checker.mp4)</sub>
+<sub>Its real output on the [orders page](examples/orders), at phone width: 20 findings before, none after. [Watch as video](https://cdn.jsdelivr.net/gh/yanmcs/mensura@04d61c80fb9b2c489775aa24176025bafd6b15f6/docs/media/checker.mp4)</sub>
 
 More ways to run it:
 
@@ -209,7 +209,7 @@ It does not look inside shadow DOM, and it can miss columns that drift between r
 
 ## Where the numbers come from
 
-Each file in [`references/`](skills/big-tech-ui-designer/references) was written from the official docs and token packages on 25 December 2026, then checked against them a second time. Each lists its sources, and what the company does **not** publish. Some things you may have heard are not in the docs:
+Each file in [`references/`](skills/mensura/references) was written from the official docs and token packages on 25 December 2026, then checked against them a second time. Each lists its sources, and what the company does **not** publish. Some things you may have heard are not in the docs:
 
 - Apple's guidelines contain no "8pt grid" and no web spacing scale.
 - Carbon's spacing scale runs from 2px to 160px, not to 64px.

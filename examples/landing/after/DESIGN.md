@@ -56,7 +56,7 @@
 
 1. Render the page at 320, 375, 600, 768, 840, 1200, 1280 and 1440px and look at each screenshot.
 2. Check: clear first focus, visible grouping, shared edges, equal control heights, no sideways scroll, readable at 375px.
-3. If the `big-tech-ui-designer` skill is installed, run its checker: `node <skill folder>/scripts/check.mjs index.html --target 48 --widths 320,375,600,768,840,1200,1280,1440`.
+3. If the `mensura` skill is installed, run its checker: `node <skill folder>/scripts/check.mjs index.html --target 48 --widths 320,375,600,768,840,1200,1280,1440`.
 4. Fix problems in the token or shared rule, then look again.
 
 ## Accepted exceptions

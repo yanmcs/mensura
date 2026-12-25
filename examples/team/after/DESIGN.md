@@ -56,7 +56,7 @@ Search and select text is 16px below 992px, because iOS zooms into smaller field
 
 1. Render the page at 375, 767, 768, 991, 992 and 1280px and look at each screenshot.
 2. Check: clear first focus, visible grouping, shared edges, equal control heights, no sideways page scroll, readable at 375px.
-3. If the `big-tech-ui-designer` skill is installed, run its checker twice:
+3. If the `mensura` skill is installed, run its checker twice:
    - `node <skill folder>/scripts/check.mjs index.html --widths 375,767,768,991 --target 44`
    - `node <skill folder>/scripts/check.mjs index.html --widths 992,1280`
 4. Fix problems in the token or shared rule, then look again.

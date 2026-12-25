@@ -1,11 +1,11 @@
 ---
-name: big-tech-ui-designer
+name: mensura
 description: Apply and check UI layout guidelines from Apple HIG, Google Material 3, Microsoft Fluent 2, IBM Carbon, Atlassian and Ant Design, covering visual hierarchy, spacing, grid, alignment, type scale, control sizes, touch targets, breakpoints and consistency. Use whenever you build, change, audit or review web UI, set up design tokens or DESIGN.md, or answer what a design system recommends, and whenever the user says a UI is cramped, misaligned, inconsistent, hard to scan or broken on mobile. Measures the rendered page at phone, tablet and desktop widths. Not for visual style (picking colours, fonts, illustration or branding), backend work or native mobile code.
 license: MIT
 compatibility: The page checker needs Node 22+ and a Chromium browser. Without them, use any browser tool you have.
 ---
 
-# Big Tech UI Designer
+# Mensura
 
 Interfaces look off mostly because spacing, sizes and alignment were chosen one element at a time. This skill replaces those guesses with one published system, written down once in the project and checked against the rendered page.
 

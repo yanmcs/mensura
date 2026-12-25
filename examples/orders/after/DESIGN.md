@@ -39,7 +39,7 @@
 
 1. Render the page at 375, 768 and 1280px and look at each screenshot.
 2. Check: clear first focus, visible grouping, shared edges, equal control heights, no sideways scroll.
-3. If the `big-tech-ui-designer` skill is installed, run `node <skill folder>/scripts/check.mjs <page> --space 6,12,24,48 --radius 10 --text 14,17,22,34 --target 44`.
+3. If the `mensura` skill is installed, run `node <skill folder>/scripts/check.mjs <page> --space 6,12,24,48 --radius 10 --text 14,17,22,34 --target 44`.
 
 ## Accepted exceptions
 

@@ -11,7 +11,7 @@ const path = (p) => fileURLToPath(new URL(p, import.meta.url))
 const dir = mkdtempSync(join(tmpdir(), 'ui-check-pages-'))
 after(() => rmSync(dir, { recursive: true, force: true }))
 const run = (...args) => new Promise((ok) => {
-  execFile(process.execPath, [path('../skills/big-tech-ui-designer/scripts/check.mjs'), ...args], { env: { ...process.env, TMPDIR: dir, TEMP: dir } }, (error, stdout, stderr) => {
+  execFile(process.execPath, [path('../skills/mensura/scripts/check.mjs'), ...args], { env: { ...process.env, TMPDIR: dir, TEMP: dir } }, (error, stdout, stderr) => {
     ok({ code: error?.code ?? 0, text: stdout + stderr })
   })
 })
@@ -91,7 +91,7 @@ test('HTTP errors stop the run and redirects are mentioned', async () => {
 
 test('a killed run cleans up its browser profile', { skip: process.platform === 'win32' }, async () => {
   const temp = mkdtempSync(join(dir, 'tmp-'))
-  const child = spawn(process.execPath, [path('../skills/big-tech-ui-designer/scripts/check.mjs'), page('<p>x</p>'), '--wait', '15000'], { env: { ...process.env, TMPDIR: temp } })
+  const child = spawn(process.execPath, [path('../skills/mensura/scripts/check.mjs'), page('<p>x</p>'), '--wait', '15000'], { env: { ...process.env, TMPDIR: temp } })
   await new Promise((ok) => setTimeout(ok, 2500))
   assert.equal(readdirSync(temp).filter((f) => f.startsWith('ui-check-profile-')).length, 1)
   child.kill('SIGTERM')
