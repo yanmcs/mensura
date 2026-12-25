@@ -48,6 +48,7 @@ test('a page that follows its tokens is clean, and screenshots are written', asy
 test('every kind of mistake is reported', async () => {
   const { code, text } = await run(path('fixtures/bad.html'), '--widths', '375')
   assert.equal(code, 1, text)
+  assert.doesNotMatch(text, /375-2\.png/, 'a short page must not produce blank slices')
   for (const expected of [/scrolls sideways/, /past the edge.*\.wide/, /padding 13px/, /radius +7px/, /font-size 11px/, /under the 24px minimum.*18×18/, /left edges 2px/, /cut off.*\.clip/, /h2 \(32px\) is larger than an h1/, /18px high next to 30px/, /contrast.*needs 4.5:1.*\.pale/]) {
     assert.match(text, expected)
   }

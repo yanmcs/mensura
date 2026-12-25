@@ -177,7 +177,9 @@ async function main() {
         mkdirSync(out, { recursive: true })
       }
       for (const old of readdirSync(out)) if (new RegExp(`^${width}-\\d+\\.png$`).test(old)) rmSync(join(out, old))
-      const pageHeight = Math.max(cssContentSize.height, height)
+      // On phones, sideways overflow zooms the page out and inflates the reported height; the document's own height is the real one.
+      const documentHeight = await evaluate('Math.max(document.body.scrollHeight, Math.ceil(document.documentElement.getBoundingClientRect().height))')
+      const pageHeight = Math.max(Math.min(cssContentSize.height, documentHeight), height)
       console.log(`\n${width}px`)
       // Slices, because a tall image is scaled down when an agent opens it and small text becomes unreadable.
       for (let i = 0; i < Math.min(Math.ceil(pageHeight / SLICE), MAX_SLICES); i++) {

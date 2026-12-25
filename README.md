@@ -18,7 +18,7 @@ The [`skills`](https://github.com/vercel-labs/skills) installer asks which agent
 | Codex | `.agents/skills/` | `~/.agents/skills/` |
 | Antigravity | `.agents/skills/` | `~/.agents/skills/` or `~/.gemini/config/skills/` |
 
-Other agents that support the [Agent Skills](https://agentskills.io) format usually read one of these folders too; check their docs. So far the skill has only been tested with Claude.
+Other agents that support the [Agent Skills](https://agentskills.io) format usually read one of these folders too; check their docs. Muse Code [reportedly](https://www.withone.ai/blog/muse-code-skills-not-mcp/md) reads `~/.claude/skills/` and `~/.agents/skills/`, but we found no official page that confirms it. So far the skill has only been tested with Claude.
 
 ## Use
 
@@ -66,7 +66,7 @@ It saves screenshots at 375, 768 and 1280px and reports:
 - blank pages, script errors and redirects, so you don't review the wrong thing
 - lower-level headings that are larger than higher ones
 
-It cannot judge taste, which is why the skill also makes the agent look at the screenshots.
+It does not look inside shadow DOM, and it can miss columns that drift between rows or text cramped against a coloured block. It also cannot judge taste, which is why the skill also makes the agent look at the screenshots.
 
 ## Where the numbers come from
 
