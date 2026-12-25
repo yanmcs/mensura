@@ -44,7 +44,7 @@
 
 ## Check after every UI change
 
-1. Render the page at 375, 768 and 1280px and look at each screenshot.
+1. Render the page at <375, 768, 1280 and this project's breakpoints>px and look at each screenshot.
 2. Check: clear first focus, visible grouping, shared edges, equal control heights, no sideways scroll, readable at 375px.
 3. If the `big-tech-ui-designer` skill is installed, run its checker: `node <skill folder>/scripts/check.mjs <url> <flags this project needs>`.
 4. Fix problems in the token or shared component, then look again.

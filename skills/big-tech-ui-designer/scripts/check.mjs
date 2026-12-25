@@ -109,7 +109,8 @@ async function main() {
 
   const audit = readFileSync(new URL('./audit.js', import.meta.url), 'utf8').replace(/^\/\/.*\n/gm, '')
   const profile = mkdtempSync(join(tmpdir(), 'ui-check-profile-'))
-  let child, cdp, total = 0
+  let child, cdp
+  const seen = new Set()
   // `finally` does not run on a signal, and agents often kill slow commands: do not leave a browser behind.
   for (const [signal, code] of [['SIGINT', 130], ['SIGTERM', 143], ['SIGHUP', 129]]) {
     process.once(signal, () => {
@@ -192,8 +193,14 @@ async function main() {
       }
       for (const n of notes) console.log(`  note       ${n}`)
       if (!findings.length) console.log('  no findings')
-      for (const f of findings) console.log(`  ${f.check.padEnd(10)} ${f.detail}${f.count > 1 ? ` ×${f.count}` : ''}${f.where.length ? `  [${f.where.join(', ')}]` : ''}`)
-      total += findings.length
+      let repeated = 0
+      for (const f of findings) {
+        const line = `  ${f.check.padEnd(10)} ${f.detail}${f.count > 1 ? ` ×${f.count}` : ''}${f.where.length ? `  [${f.where.join(', ')}]` : ''}`
+        if (seen.has(line)) { repeated++; continue }
+        seen.add(line)
+        console.log(line)
+      }
+      if (repeated) console.log(`  (and ${repeated} already listed above)`)
     }
   } finally {
     cdp?.close()
@@ -204,8 +211,8 @@ async function main() {
     }
     rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 })
   }
-  console.log(total ? `\n${total} finding(s). Now look at the screenshots: this cannot judge hierarchy, balance or taste.` : '\nAudit clean. Now look at the screenshots: this cannot judge hierarchy, balance or taste.')
-  return total ? 1 : 0
+  console.log(seen.size ? `\n${seen.size} finding(s). Now look at the screenshots: this cannot judge hierarchy, balance or taste.` : '\nAudit clean. Now look at the screenshots: this cannot judge hierarchy, balance or taste.')
+  return seen.size ? 1 : 0
 }
 
 main().then((code) => { process.exitCode = code }, (e) => { console.error(`check.mjs: ${e.message}`); process.exitCode = 2 })

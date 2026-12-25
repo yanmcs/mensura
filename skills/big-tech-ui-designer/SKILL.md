@@ -37,7 +37,7 @@ Read the reference for the chosen system. Open the second one only when the firs
 
 Apple's guidance is strong on hierarchy, grouping and touch, but it publishes almost no web spacing numbers. That is why it advises here and does not own the tokens.
 
-No system covers everything a web page needs, such as section spacing or page width. Each reference lists those holes under "Not published", with suggested defaults that are clearly ours.
+No system covers everything a web page needs, such as section spacing or page width. Each reference lists those holes under "Not published", with suggested defaults that are clearly ours. For a landing page in particular, Material supplies the scale, and the hero and section rhythm are your decision.
 
 If two rows fit equally well, take the higher one, say which you chose and why in one sentence, and carry on.
 
@@ -63,7 +63,7 @@ Settle these before writing markup, because they are expensive to fix later:
 - **One job per screen.** Decide what the eye should reach first, second and third. Give the first the most size, weight or space, and only one of them.
 - **Spacing shows grouping.** Space inside a group is smaller than space between groups. If everything is 16px apart, nothing is grouped.
 - **One set of edges.** Header, content and footer share the same container width and side margins. Every block starts on a column line or on the edge of the block above it.
-- **Few sizes, clearly different.** Three or four text sizes on a screen are usually enough, but make the steps obvious. When a title, a date and a price all look alike, nothing leads. On a landing page the main heading should dominate.
+- **Few sizes, clearly different.** Three or four text sizes on a screen are usually enough, but make the steps obvious. When a title, a date and a price all look alike, nothing leads. On a landing page the main heading should dominate, so it may go above the system's largest size: add one fluid token for it, such as `--text-hero`.
 - **Equal things look equal.** Controls in a row share a height. Cards in a row share padding, radius and a baseline for their actions.
 - **Phone layout is a decision, not a shrink.** Decide what stacks, what scrolls inside its own container, and what moves into a menu.
 
@@ -73,7 +73,7 @@ Then write it:
 - Put a fluid `clamp()` value in a token on `:root`, never inline. The checker resolves it at each width.
 - Use `gap` on a flex or grid parent rather than margins on children.
 - Style every state the user can reach: hover, focus-visible, disabled, loading, empty, error, and very long text.
-- Mark invented content (names, prices, dates, contact details) as placeholder and list it in your report.
+- Mark invented content (names, prices, dates, contact details) with a code comment and list it in your report.
 - Text contrast is at least 4.5:1, or 3:1 for large text, control borders and icons.
 
 ## 4. Look at the rendered page and fix it
@@ -95,7 +95,7 @@ Then **open every screenshot** (long pages are cut into numbered slices, and a f
 1. Squint. Is the most important thing the most noticeable?
 2. Can you tell the groups apart from spacing alone?
 3. Do the left edges line up from header to footer? Do controls in a row share a height and a centre line?
-4. Is anything cramped against a border, or stranded in a large empty area?
+4. Is anything cramped against a border or the edge of a coloured block, or stranded in a large empty area?
 5. At 375px, is it a layout someone designed? Look for squeezed columns, one-word lines and wrapped buttons.
 6. Does it look like this project, or like a template?
 
