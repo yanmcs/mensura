@@ -307,6 +307,26 @@ Design systems change. If a number looks out of date, please open an issue with 
 node --test test/*.test.mjs
 ```
 
+The Claude plugin is described in `.claude-plugin/`, and the OpenAI one in `plugin.json`. To build the zip for OpenAI:
+
+```bash
+git archive --format=zip -o mensura.zip HEAD plugin.json LICENSE skills docs/media/icon.svg
+```
+
 ## Licence and trademarks
 
 The text and code here are under the [MIT licence](LICENSE). This is an independent project, not affiliated with or endorsed by Apple, Google, Microsoft, IBM, Atlassian or Ant Group. Their names, logos and trademarks belong to them and are shown only to say where the guidelines come from, and their design systems, fonts and icons have their own licences.
+
+## References
+
+| Source | Pages used |
+|---|---|
+| **Apple** Human Interface Guidelines | [Overview](https://developer.apple.com/design/human-interface-guidelines/) · [Layout](https://developer.apple.com/design/human-interface-guidelines/layout) · [Typography](https://developer.apple.com/design/human-interface-guidelines/typography) · [Buttons](https://developer.apple.com/design/human-interface-guidelines/buttons) · [Accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility) |
+| **Google** Material 3 | [Breakpoints](https://m3.material.io/foundations/layout/breakpoints) · [Grids and spacing](https://m3.material.io/foundations/layout/grids-spacing) · [Structure](https://m3.material.io/foundations/designing/structure) · [Spacing tokens](https://m3.material.io/styles/spacing/tokens) · [Type scale](https://m3.material.io/styles/typography/type-scale-tokens) |
+| **Microsoft** Fluent 2 | [Layout](https://fluent2.microsoft.design/layout) · [Typography](https://fluent2.microsoft.design/typography) · [Shapes](https://fluent2.microsoft.design/shapes) · [Accessibility](https://fluent2.microsoft.design/accessibility) |
+| **IBM** Carbon | [Spacing](https://www.carbondesignsystem.com/building-blocks/foundations/spacing/overview) · [2x Grid](https://www.carbondesignsystem.com/building-blocks/foundations/2x-grid/overview) · [Typography](https://www.carbondesignsystem.com/building-blocks/foundations/typography/overview) · [Icons](https://www.carbondesignsystem.com/building-blocks/foundations/icons/guidelines) |
+| **Atlassian** Design System | [Spacing](https://atlassian.design/foundations/spacing) · [Grid](https://atlassian.design/foundations/grid) · [Typography](https://atlassian.design/foundations/typography) · [Radius](https://atlassian.design/foundations/radius) |
+| **Ant** Design | [Layout](https://ant.design/docs/spec/layout/) · [Proximity](https://ant.design/docs/spec/proximity) · [Alignment](https://ant.design/docs/spec/alignment) · [Contrast](https://ant.design/docs/spec/contrast) · [Font](https://ant.design/docs/spec/font) |
+| **W3C** WCAG 2.2 | [Contrast (minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) · [Target size (minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) · [Target size (enhanced)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html) |
+
+The full list, with component pages and token packages, is at the end of each file in [`references/`](skills/mensura/references). The skill follows the open [Agent Skills](https://agentskills.io) format. The company marks come from [Simple Icons](https://simpleicons.org).

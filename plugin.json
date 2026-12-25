@@ -1,0 +1,32 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "mensura",
+  "version": "1.0.0",
+  "description": "Fixes the hierarchy and layout mistakes AI makes in your UI, using published guidelines from Apple, Google, Microsoft, IBM, Atlassian and Ant",
+  "author": { "name": "yanmcs", "url": "https://github.com/yanmcs" },
+  "homepage": "https://github.com/yanmcs/mensura",
+  "repository": "https://github.com/yanmcs/mensura",
+  "license": "MIT",
+  "keywords": ["ui", "layout", "visual-hierarchy", "design-system", "accessibility"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Mensura",
+        "shortDescription": "Fix the layout AI got wrong",
+        "longDescription": "For developers who build interfaces with a coding agent. Mensura fixes unclear hierarchy, uneven spacing, broken alignment, mismatched control sizes, weak contrast and pages that do not fit a phone. It uses the numbers published by Apple, Google, Microsoft, IBM, Atlassian and Ant, and follows your own design system first if you have one.\n\nIt includes an optional page checker, which needs Node 22 or later and Chrome, Chromium or Edge. The checker does not find every mistake. Mensura does not choose a visual style for you. It is an independent project, not affiliated with or endorsed by the companies named here.",
+        "developerName": "yanmcs",
+        "category": "Developer Tools",
+        "websiteURL": "https://github.com/yanmcs/mensura",
+        "supportURL": "https://github.com/yanmcs/mensura/issues",
+        "defaultPrompt": [
+          "Fix the hierarchy and layout of this page.",
+          "Which of these four numbers should lead, and at what size?",
+          "Check this page at phone width and fix what breaks."
+        ],
+        "composerIcon": "./docs/media/icon.svg",
+        "logo": "./docs/media/icon.svg"
+      },
+      "publication": { "release_notes": "First release." }
+    }
+  }
+}
