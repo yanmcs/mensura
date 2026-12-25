@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Your orders</title><link rel="stylesheet" href="styles.css">
+<style>
+h1,h2{margin:0;line-height:1.25}
+h1{font-size:var(--font-xl)}
+.page{display:grid;gap:var(--gap-l)}
+.top{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap-m)}
+.top .field{grid-column:1/-1}
+.orders{display:grid;gap:var(--gap-m)}
+.order{display:grid;grid-template-columns:calc(var(--gap-l)*3) minmax(0,1fr);gap:var(--gap-m);padding:var(--gap-m);background:var(--paper);border:1px solid var(--line);border-radius:var(--round);line-height:1.4}
+.order img{width:100%;aspect-ratio:1;object-fit:cover;background:var(--leaf);border-radius:var(--round);grid-row:1/4}
+.order h2{font-size:var(--font-l);overflow-wrap:anywhere}
+.info{display:grid;gap:var(--gap-s)}
+.meta{font-size:var(--font-s);color:var(--ink-soft)}
+.price{font-weight:bold}
+.actions{display:flex;flex-wrap:wrap;gap:var(--gap-m)}
+@media (min-width:600px){
+.top{grid-template-columns:1fr auto auto}
+.top .field{grid-column:auto}
+.order{grid-template-columns:calc(var(--gap-xl)*2) minmax(0,1fr) auto;column-gap:var(--gap-l);padding:var(--gap-l)}
+.order img{grid-row:1/3}
+.actions{grid-column:2/-1}
+}
+</style></head>
+<body><div class="wrap page"><h1>Your orders</h1><div class="top"><input class="field" aria-label="Search orders" placeholder="Search orders"><button class="btn">Search</button><button class="btn btn-quiet">Filter</button></div>
+<div class="orders">
+<div class="order"><img alt=""><div class="info"><h2>Monstera deliciosa</h2><div class="meta">Order 10482, delivered 3 May</div></div><div class="price">£38.00</div><div class="actions"><button class="btn btn-quiet btn-small">Buy again</button><button class="btn btn-quiet btn-small">Return</button></div></div>
+<div class="order"><img alt=""><div class="info"><h2>String of hearts</h2><div class="meta">Order 10467, on its way, arrives Thursday</div></div><div class="price">£14.50</div><div class="actions"><button class="btn btn-quiet btn-small">Track</button><button class="btn btn-quiet btn-small">Cancel</button></div></div>
+<div class="order"><img alt=""><div class="info"><h2>Fiddle-leaf fig, extra large, with terracotta pot</h2><div class="meta">Order 10391, returned 12 April</div></div><div class="price">£126.00</div><div class="actions"><button class="btn btn-quiet btn-small">Buy again</button></div></div>
+</div>
+</div></body></html>

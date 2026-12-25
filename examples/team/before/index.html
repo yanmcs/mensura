@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team members</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;font-size:13px;color:#333;background:#fff}
+.nav{background:#2b2f77;color:#fff;padding:7px 11px;display:flex}
+.nav b{font-size:17px;margin-right:33px}
+.nav a{color:#c9caf0;margin-right:9px;font-size:12px;text-decoration:none;margin-top:4px}
+.side{float:left;width:171px;padding:9px;background:#f1f1f6;height:640px}
+.side a{display:block;color:#333;text-decoration:none;padding:3px 5px;font-size:12px}
+.side a.on{background:#dcdcf0;border-radius:3px}
+.main{margin-left:195px;padding:5px}
+h1{font-size:18px;margin:6px 0 2px 3px}
+h2{font-size:21px;margin:27px 0 4px}
+.stats div{display:inline-block;border:1px solid #ddd;padding:5px 9px;margin-right:4px;width:150px;border-radius:9px}
+.stats b{font-size:15px;display:block}
+.bar{margin:7px 0;}
+.bar input{height:19px;width:240px;margin-right:2px}
+.bar select{height:26px}
+.bar button{height:33px;background:#4b50c9;color:#fff;border:0;border-radius:11px;padding:0 9px;margin-left:5px}
+table{width:940px;border-collapse:collapse}
+td,th{border:1px solid #ddd;padding:3px;text-align:left}
+th{background:#f7f7f7;font-size:11px;color:#aaa}
+td small{color:#b5b5b5;font-size:10px}
+.tag{background:#e4f5e4;color:#8ccf8c;border-radius:4px;padding:1px 3px;font-size:10px}
+.tag.p{background:#fff4d6;color:#e2bd5b}
+td button{height:17px;font-size:10px}
+</style>
+</head>
+<body>
+<div class="nav"><b>Tidewater</b><a href="#">Projects</a><a href="#">Reports</a><a href="#">Settings</a></div>
+<div class="side"><a href="#">General</a><a href="#" class="on">Team members</a><a href="#">Billing</a><a href="#">Notifications</a><a href="#">Integrations</a><a href="#">Audit log</a></div>
+<div class="main">
+<h1>Team members</h1>
+<div class="stats"><div><b>8 of 10</b>seats used</div><div><b>2</b>invites waiting for a reply</div><div><b>3</b>admins</div></div>
+<h2>Everyone in Tidewater</h2>
+<div class="bar"><input placeholder="Search by name or email"><select><option>All roles</option><option>Admin</option><option>Editor</option><option>Viewer</option></select><button>Invite someone</button></div>
+<table>
+<tr><th>Name</th><th>Role</th><th>Status</th><th>Last active</th><th>Projects</th><th></th></tr>
+<tr><td>Amara Osei<br><small>amara@tidewater.example</small></td><td>Admin</td><td><span class="tag">Active</span></td><td>2 minutes ago</td><td>14</td><td><button>Edit</button><button>Remove</button></td></tr>
+<tr><td>Jonas Lindqvist<br><small>jonas@tidewater.example</small></td><td>Admin</td><td><span class="tag">Active</span></td><td>1 hour ago</td><td>9</td><td><button>Edit</button><button>Remove</button></td></tr>
+<tr><td>Priya Raman<br><small>priya@tidewater.example</small></td><td>Editor</td><td><span class="tag">Active</span></td><td>Yesterday</td><td>11</td><td><button>Edit</button><button>Remove</button></td></tr>
+<tr><td>Mateo Vidal<br><small>mateo@tidewater.example</small></td><td>Editor</td><td><span class="tag p">Invited</span></td><td>Never</td><td>0</td><td><button>Edit</button><button>Remove</button></td></tr>
+<tr><td>Hana Sato<br><small>hana@tidewater.example</small></td><td>Viewer</td><td><span class="tag">Active</span></td><td>3 days ago</td><td>2</td><td><button>Edit</button><button>Remove</button></td></tr>
+<tr><td>Noor Haddad<br><small>noor@tidewater.example</small></td><td>Admin</td><td><span class="tag">Active</span></td><td>5 hours ago</td><td>7</td><td><button>Edit</button><button>Remove</button></td></tr>
+<tr><td>Callum Reid<br><small>callum@tidewater.example</small></td><td>Viewer</td><td><span class="tag p">Invited</span></td><td>Never</td><td>0</td><td><button>Edit</button><button>Remove</button></td></tr>
+<tr><td>Ewa Nowak<br><small>ewa@tidewater.example</small></td><td>Editor</td><td><span class="tag">Active</span></td><td>Last week</td><td>5</td><td><button>Edit</button><button>Remove</button></td></tr>
+</table>
+</div>
+</body>
+</html>

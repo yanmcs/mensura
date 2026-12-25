@@ -1,0 +1,9 @@
+:root {
+  --green: #1f6f4a; --cream: #faf6ec; --ink: #1d2a22;
+  --gap-s: 6px; --gap-m: 12px; --gap-l: 24px; --gap-xl: 48px;
+  --round: 10px;
+  --font-s: 14px; --font-m: 17px; --font-l: 22px; --font-xl: 34px;
+}
+body { margin: 0; font-family: Georgia, serif; font-size: var(--font-m); background: var(--cream); color: var(--ink); }
+.wrap { max-width: 960px; margin: 0 auto; padding: var(--gap-l); }
+.btn { background: var(--green); color: #fff; border: 0; border-radius: var(--round); padding: var(--gap-m) var(--gap-l); font: inherit; }
