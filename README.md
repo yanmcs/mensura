@@ -4,9 +4,9 @@ A skill for coding agents that stops you from having to say "this is too cramped
 
 Apple, Google, Microsoft, IBM, Atlassian and Ant have published their layout rules for years. This skill turns them into something an agent can follow: it picks one system that fits your project, writes the rules into your repo, then **looks at the rendered page** and fixes what is off.
 
-[![Three pages wiping from before to after, each on a desktop and a phone screen](docs/media/before-after.gif)](docs/media/before-after.mp4)
+[![Three pages wiping from before to after, each on a desktop and a phone screen](docs/media/before-after.gif)](https://cdn.jsdelivr.net/gh/yanmcs/big-tech-ui-designer@main/docs/media/before-after.mp4)
 
-<sub>Real output from one request per page. [Watch as video](docs/media/before-after.mp4)</sub>
+<sub>Real output from one request per page. [Watch as video](https://cdn.jsdelivr.net/gh/yanmcs/big-tech-ui-designer@main/docs/media/before-after.mp4)</sub>
 
 [Install](#install) · [Before and after](#before-and-after) · [Examples](#examples) · [How it works](#what-it-does) · [Page checker](#the-page-checker) · [Sources](#where-the-numbers-come-from)
 
@@ -121,9 +121,9 @@ The skill includes a checker you can also run yourself. It has no dependencies: 
 node skills/big-tech-ui-designer/scripts/check.mjs http://localhost:3000
 ```
 
-[![The checker lists 20 findings on the old orders page, then none on the fixed one](docs/media/checker.gif)](docs/media/checker.mp4)
+[![The checker lists 20 findings on the old orders page, then none on the fixed one](docs/media/checker.gif)](https://cdn.jsdelivr.net/gh/yanmcs/big-tech-ui-designer@main/docs/media/checker.mp4)
 
-<sub>Its real output on the orders page above, at phone width: 20 findings before, none after. [Watch as video](docs/media/checker.mp4)</sub>
+<sub>Its real output on the orders page above, at phone width: 20 findings before, none after. [Watch as video](https://cdn.jsdelivr.net/gh/yanmcs/big-tech-ui-designer@main/docs/media/checker.mp4)</sub>
 
 More ways to run it:
 
