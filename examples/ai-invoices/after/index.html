@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoicing Dashboard</title>
+<style>
+  :root {
+    --bg: #f5f6f8;
+    --card: #ffffff;
+    --ink: #1d2433;
+    --muted: #6b7385;
+    --line: #e4e7ec;
+    --accent: #2f6fed;
+    --good: #15803d;
+    --bad: #dc2626;
+    --warn: #d97706;
+
+    /* Spacing and type steps from IBM Carbon. See DESIGN.md. */
+    --space-01: 2px;
+    --space-02: 4px;
+    --space-03: 8px;
+    --space-05: 16px;
+    --space-06: 24px;
+    --space-07: 32px;
+    --space-08: 40px;
+    --text-label: 12px;
+    --text-body: 14px;
+    --text-title: 20px;
+    --text-lead: 32px;
+    --radius-mark: 2px;
+    --radius-card: 10px;
+    --radius-pill: 999px;
+
+    --side: var(--space-05);
+    --card-pad: var(--space-05);
+  }
+  @media (min-width: 672px) {
+    :root { --side: var(--space-07); --card-pad: var(--space-06); }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: var(--text-body);
+    line-height: 20px;
+  }
+  .wrap { max-width: 1200px; margin: 0 auto; padding-inline: var(--side); }
+  header { background: var(--card); border-bottom: 1px solid var(--line); }
+  header .wrap {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-05);
+    padding-block: var(--space-05);
+  }
+  h1 { font-size: var(--text-title); line-height: 28px; margin: 0; }
+  h2 { font-size: var(--text-body); margin: 0 0 var(--space-05); }
+  .period { color: var(--muted); }
+  main { display: grid; gap: var(--space-05); padding-block: var(--space-06) var(--space-08); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    padding: var(--card-pad);
+  }
+
+  /* Phone: the lead figure gets its own card, the rest are label-left, value-right rows. */
+  .kpis { display: grid; gap: var(--space-03); }
+  .kpi { display: grid; grid-template-columns: 1fr auto; column-gap: var(--space-05); align-items: center; }
+  .kpi .label { color: var(--muted); }
+  .kpi .value {
+    grid-area: 1 / 2 / span 2;
+    font-size: var(--text-title); line-height: 28px; font-weight: 600; font-variant-numeric: tabular-nums;
+  }
+  .kpi .sub { color: var(--muted); font-size: var(--text-label); line-height: 16px; }
+  .kpi.lead { grid-template-columns: 1fr; row-gap: var(--space-02); }
+  .kpi.lead .value { grid-area: auto; font-size: var(--text-lead); line-height: 40px; }
+  .kpi.bad .value { color: var(--bad); }
+  .kpi.good .value { color: var(--good); }
+  @media (min-width: 672px) {
+    main { gap: var(--space-06); }
+    .kpis { grid-template-columns: repeat(2, 1fr); gap: var(--space-05); }
+    /* Subgrid keeps labels, figures and notes on shared lines although the lead figure is larger. */
+    .kpi, .kpi.lead {
+      grid-row: span 3; grid-template: subgrid / 1fr; row-gap: var(--space-02); align-items: baseline;
+    }
+    .kpi .value { grid-area: auto; }
+  }
+
+  .columns, .column { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-05); align-content: start; }
+  @media (min-width: 1056px) {
+    .kpis { grid-template-columns: repeat(4, 1fr); }
+    .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  #chart { height: 240px; }
+  #chart svg { display: block; overflow: visible; } /* the last month label may be wider than its slot */
+  svg text { font-size: var(--text-label); fill: var(--muted); }
+  .legend { color: var(--muted); font-size: var(--text-label); line-height: 16px; margin-top: var(--space-03); }
+  .legend span::before {
+    content: ""; display: inline-block; width: 10px; height: 10px;
+    border-radius: var(--radius-mark); margin-right: var(--space-03); background: var(--accent);
+  }
+
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: var(--space-03); border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { color: var(--muted); font-weight: 500; font-size: var(--text-label); line-height: 16px; padding-top: 0; }
+  th:first-child, td:first-child { padding-left: 0; }
+  th:last-child, td:last-child { padding-right: 0; }
+  tr:last-child td { border-bottom: 0; padding-bottom: 0; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.client { white-space: normal; overflow-wrap: anywhere; }
+  .client small { display: block; color: var(--muted); font-size: var(--text-label); line-height: 16px; }
+  @media (max-width: 671.98px) { .issued { display: none; } }
+  @media (min-width: 672px) { .client .issued-inline { display: none; } }
+  .pill {
+    display: inline-block; padding: var(--space-01) var(--space-03); border-radius: var(--radius-pill);
+    font-size: var(--text-label); line-height: 16px; font-weight: 500;
+  }
+  .pill.paid { background: #dcfce7; color: #166534; }
+  .pill.sent { background: #e0e7ff; color: #3730a3; }
+  .pill.overdue { background: #fee2e2; color: #991b1b; }
+  .pill.draft { background: #f1f5f9; color: #475569; }
+  .days-late { color: var(--bad); font-size: var(--text-label); }
+  .empty { color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Invoicing</h1>
+    <div class="period" id="period"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kpis">
+    <div class="card kpi lead bad">
+      <div class="label">Overdue</div>
+      <div class="value" id="kpi-over"></div>
+      <div class="sub" id="kpi-over-sub"></div>
+    </div>
+    <div class="card kpi">
+      <div class="label">Outstanding</div>
+      <div class="value" id="kpi-out"></div>
+      <div class="sub" id="kpi-out-sub"></div>
+    </div>
+    <div class="card kpi good">
+      <div class="label">Money in (this month)</div>
+      <div class="value" id="kpi-in"></div>
+      <div class="sub" id="kpi-in-sub"></div>
+    </div>
+    <div class="card kpi">
+      <div class="label">Revenue (last 12 months)</div>
+      <div class="value" id="kpi-rev"></div>
+      <div class="sub" id="kpi-rev-sub"></div>
+    </div>
+  </section>
+
+  <section class="columns">
+    <div class="column">
+      <div class="card">
+        <h2>Overdue invoices</h2>
+        <div id="overdue"></div>
+      </div>
+      <div class="card">
+        <h2>Revenue by month</h2>
+        <div id="chart"></div>
+        <div class="legend"><span>Paid</span></div>
+      </div>
+    </div>
+    <div class="column">
+      <div class="card">
+        <h2>Latest invoices</h2>
+        <div id="latest"></div>
+      </div>
+      <div class="card">
+        <h2>Status breakdown</h2>
+        <div id="status"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  // Made-up sample data. All client addresses use example.com.
+  var TODAY = new Date(2026, 11, 25); // 25 Dec 2026
+  var CLIENTS = [
+    { name: "Northwind Studio", email: "billing@northwind.example.com" },
+    { name: "Harbor Coffee Co.", email: "accounts@harbor.example.com" },
+    { name: "Lumen Architects", email: "finance@lumen.example.com" },
+    { name: "Bramble & Co.", email: "pay@bramble.example.com" },
+    { name: "Kestrel Logistics", email: "ap@kestrel.example.com" },
+    { name: "Orchid Health", email: "billing@orchid.example.com" }
+  ];
+  // [client index, invoice number, amount, issued (y,m,d), due (y,m,d), status]
+  var RAW = [
+    [0, "INV-1041", 4200, [2026, 11, 2],  [2026, 11, 16], "paid"],
+    [1, "INV-1042", 880,  [2026, 11, 5],  [2026, 11, 19], "paid"],
+    [2, "INV-1043", 7650, [2026, 11, 10], [2026, 11, 24], "sent"],
+    [4, "INV-1044", 2300, [2026, 10, 1],  [2026, 10, 15], "overdue"],
+    [5, "INV-1045", 1150, [2026, 10, 12], [2026, 10, 26], "overdue"],
+    [3, "INV-1046", 640,  [2026, 11, 20], [2027, 0, 3],   "sent"],
+    [0, "INV-1047", 3100, [2026, 11, 22], [2027, 0, 5],   "draft"],
+    [1, "INV-1048", 1950, [2026, 9, 3],   [2026, 9, 17],   "paid"],
+    [2, "INV-1049", 5400, [2026, 8, 18],  [2026, 9, 1],    "paid"],
+    [4, "INV-1050", 980,  [2026, 9, 9],   [2026, 9, 23],   "overdue"],
+    [3, "INV-1051", 2750, [2026, 7, 14],  [2026, 7, 28],   "paid"],
+    [5, "INV-1052", 4100, [2026, 6, 2],   [2026, 6, 16],   "paid"],
+    [0, "INV-1053", 1800, [2026, 5, 21],  [2026, 6, 4],    "paid"],
+    [1, "INV-1054", 3350, [2026, 4, 8],   [2026, 4, 22],   "paid"],
+    [2, "INV-1055", 2600, [2026, 3, 11],  [2026, 3, 25],   "paid"],
+    [4, "INV-1056", 1420, [2026, 2, 3],   [2026, 2, 17],   "paid"]
+  ];
+
+  var invoices = RAW.map(function (r) {
+    var c = CLIENTS[r[0]];
+    var issued = new Date(r[3][0], r[3][1], r[3][2]);
+    var due = new Date(r[4][0], r[4][1], r[4][2]);
+    var status = r[5];
+    if ((status === "sent") && due < TODAY) status = "overdue";
+    return { no: r[1], client: c.name, email: c.email, amount: r[2], issued: issued, due: due, status: status };
+  });
+
+  var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var money = function (n) { return "$" + Math.round(n).toLocaleString("en-US"); };
+  var fmtDate = function (d) { return MONTHS[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear(); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (ch) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch];
+  }); };
+
+  // Revenue by month: last 12 months of paid invoices, keyed by issue month.
+  var months = [];
+  for (var i = 11; i >= 0; i--) {
+    var d = new Date(TODAY.getFullYear(), TODAY.getMonth() - i, 1);
+    months.push({ label: MONTHS[d.getMonth()], y: d.getFullYear(), m: d.getMonth(), total: 0 });
+  }
+  invoices.forEach(function (inv) {
+    if (inv.status !== "paid") return;
+    months.forEach(function (mo) {
+      if (inv.issued.getFullYear() === mo.y && inv.issued.getMonth() === mo.m) mo.total += inv.amount;
+    });
+  });
+
+  var thisMonth = months[months.length - 1];
+  var lastMonth = months[months.length - 2];
+  var revenue12 = months.reduce(function (s, mo) { return s + mo.total; }, 0);
+  var paidThisMonth = thisMonth.total;
+  var outstanding = invoices.filter(function (i) { return i.status === "sent" || i.status === "overdue"; });
+  var overdue = invoices.filter(function (i) { return i.status === "overdue"; })
+    .sort(function (a, b) { return a.due - b.due; });
+  var sum = function (arr) { return arr.reduce(function (s, i) { return s + i.amount; }, 0); };
+
+  document.getElementById("period").textContent = "As of " + fmtDate(TODAY);
+
+  document.getElementById("kpi-in").textContent = money(paidThisMonth);
+  document.getElementById("kpi-in-sub").textContent = lastMonth.total
+    ? (paidThisMonth >= lastMonth.total ? "Up " : "Down ") +
+      Math.abs(Math.round((paidThisMonth - lastMonth.total) / lastMonth.total * 100)) + "% vs last month"
+    : "No paid invoices last month";
+
+  document.getElementById("kpi-out").textContent = money(sum(outstanding));
+  document.getElementById("kpi-out-sub").textContent = outstanding.length + " invoices open";
+
+  document.getElementById("kpi-over").textContent = money(sum(overdue));
+  document.getElementById("kpi-over-sub").textContent = overdue.length + " invoices past due";
+
+  document.getElementById("kpi-rev").textContent = money(revenue12);
+  document.getElementById("kpi-rev-sub").textContent = "Paid invoices, by issue month";
+
+  // Bar chart (inline SVG), drawn at its real width so the labels keep their size on every screen.
+  var chartEl = document.getElementById("chart");
+  function drawChart() {
+    var W = chartEl.clientWidth, H = 240, padL = 40, padB = 28, padT = 12;
+    if (!W) return;
+    var max = Math.max.apply(null, months.map(function (m) { return m.total; })) || 1;
+    var niceMax = Math.ceil(max / 1000) * 1000;
+    var plotH = H - padB - padT, plotW = W - padL;
+    var slot = plotW / months.length, bw = slot * 0.6;
+    var every = slot < 28 ? 2 : 1; // narrow slots: label every other month, always including the current one
+    var parts = [];
+    for (var g = 0; g <= 4; g++) {
+      var v = niceMax * g / 4, y = padT + plotH - (v / niceMax) * plotH;
+      parts.push('<line x1="' + padL + '" x2="' + W + '" y1="' + y + '" y2="' + y + '" stroke="#e4e7ec"/>');
+      parts.push('<text x="0" y="' + (y + 4) + '">$' + (v / 1000) + 'k</text>');
+    }
+    months.forEach(function (mo, idx) {
+      var h = (mo.total / niceMax) * plotH;
+      var x = padL + idx * slot + (slot - bw) / 2;
+      var y = padT + plotH - h;
+      parts.push('<rect x="' + x + '" y="' + y + '" width="' + bw + '" height="' + h + '" rx="3" fill="#2f6fed">' +
+        '<title>' + mo.label + ' ' + mo.y + ': ' + money(mo.total) + '</title></rect>');
+      if ((months.length - 1 - idx) % every) return;
+      parts.push('<text x="' + (x + bw / 2) + '" y="' + (H - 8) + '" text-anchor="middle">' + mo.label + '</text>');
+    });
+    chartEl.innerHTML =
+      '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="Paid revenue by month">' +
+      parts.join("") + '</svg>';
+  }
+  drawChart();
+  new ResizeObserver(drawChart).observe(chartEl);
+
+  // Overdue list.
+  var overdueEl = document.getElementById("overdue");
+  if (!overdue.length) {
+    overdueEl.innerHTML = '<div class="empty">Nothing overdue.</div>';
+  } else {
+    overdueEl.innerHTML = '<table><thead><tr><th>Invoice</th><th class="num">Amount</th><th class="num">Days late</th></tr></thead><tbody>' +
+      overdue.map(function (inv) {
+        var days = Math.floor((TODAY - inv.due) / 86400000);
+        return '<tr><td class="client">' + esc(inv.no) + '<small>' + esc(inv.client) + '</small><small>' + esc(inv.email).replace("@", "@<wbr>") + '</small></td>' +
+          '<td class="num">' + money(inv.amount) + '</td>' +
+          '<td class="num days-late">' + days + ' d</td></tr>';
+      }).join("") + '</tbody></table>';
+  }
+
+  // Latest invoices.
+  var latest = invoices.slice().sort(function (a, b) { return b.issued - a.issued; }).slice(0, 6);
+  document.getElementById("latest").innerHTML =
+    '<table><thead><tr><th>Invoice</th><th class="issued">Issued</th><th>Status</th><th class="num">Amount</th></tr></thead><tbody>' +
+    latest.map(function (inv) {
+      return '<tr><td class="client">' + esc(inv.no) + '<small>' + esc(inv.client) + '</small>' +
+        '<small class="issued-inline">Issued ' + fmtDate(inv.issued) + '</small></td>' +
+        '<td class="issued">' + fmtDate(inv.issued) + '</td>' +
+        '<td><span class="pill ' + inv.status + '">' + inv.status + '</span></td>' +
+        '<td class="num">' + money(inv.amount) + '</td></tr>';
+    }).join("") + '</tbody></table>';
+
+  // Status breakdown.
+  var statuses = ["paid", "sent", "overdue", "draft"];
+  var counts = statuses.map(function (s) {
+    var list = invoices.filter(function (i) { return i.status === s; });
+    return { s: s, n: list.length, total: sum(list) };
+  });
+  document.getElementById("status").innerHTML =
+    '<table><thead><tr><th>Status</th><th class="num">Invoices</th><th class="num">Value</th></tr></thead><tbody>' +
+    counts.map(function (c) {
+      return '<tr><td><span class="pill ' + c.s + '">' + c.s + '</span></td>' +
+        '<td class="num">' + c.n + '</td><td class="num">' + money(c.total) + '</td></tr>';
+    }).join("") + '</tbody></table>';
+})();
+</script>
+</body>
+</html>

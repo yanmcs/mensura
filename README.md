@@ -1,38 +1,126 @@
-# Mensura
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/logo-dark.svg">
+    <img src="docs/media/logo.svg" width="320" alt="Mensura">
+  </picture>
+</h1>
 
-**Fixes the hierarchy and layout mistakes AI makes in your UI, using published guidelines from Apple, Google, Microsoft, IBM, Atlassian and Ant.**
+<p align="center"><b>Fixes the hierarchy and layout mistakes AI makes in your UI.</b></p>
 
-AI can build a working page in minutes, and you can still tell something is off. Everything has the same weight. A section title is bigger than the page title. Gaps look random, and the phone layout falls apart.
+![An AI-made clinic page before and after Mensura. Before: the title is 20px and the numbers 26px, the header is 90px out of line, and the phone version is cut off by 77px. After: the title leads at 28px, everything shares one line, and the page fits the phone](docs/media/before-after.png)
 
-Mensura (Latin for "measurement") is a skill for coding agents. It picks one design system that fits your project, writes the rules into your repo, then **measures the real page** and fixes what breaks them.
+<sub>A real page: Claude Haiku built it from a one-sentence request, then Claude fixed it with Mensura and one more. [Files](examples/ai-clinic)</sub>
 
-It works on structure, not style: your colours, fonts, images and wording stay as they are, except text too pale to read.
+Mensura is a skill for Claude Code, Codex and Google Antigravity. It measures your real page in a browser, compares it with published design guidelines, and fixes what is off: what should stand out, what belongs together, what lines up, and what breaks on a phone. **Your colours, fonts, images and wording stay yours.** It checks the finished page, so it works with React, Vue, Svelte, Tailwind or plain HTML.
 
-[![Hierarchy, spacing, alignment and contrast measured on two pages, before and after](docs/media/guidelines.gif)](https://cdn.jsdelivr.net/gh/yanmcs/mensura@c1a9f688dcff382d690326999617ed99ab3db6c6/docs/media/guidelines.mp4)
+<p align="center">The rules come from guidelines published by</p>
 
-<sub>Measured on two sample pages, before and after one request each. [Watch as video](https://cdn.jsdelivr.net/gh/yanmcs/mensura@c1a9f688dcff382d690326999617ed99ab3db6c6/docs/media/guidelines.mp4)</sub>
-
-[Install](#install) · [AI mistakes it fixes](#ai-mistakes-it-fixes) · [What it can do](#what-it-can-do) · [What you can ask](#what-you-can-ask) · [The guidelines, measured](#the-guidelines-measured) · [Sample answers](#sample-answers) · [How it works](#how-it-works) · [Page checker](#the-page-checker) · [Sources](#where-the-numbers-come-from)
+<p align="center">
+  <a href="https://developer.apple.com/design/human-interface-guidelines/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/brands/apple-dark.svg"><img src="docs/media/brands/apple.svg" width="120" alt="Apple Human Interface Guidelines"></picture></a>
+  <a href="https://m3.material.io/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/brands/google-dark.svg"><img src="docs/media/brands/google.svg" width="120" alt="Google Material 3"></picture></a>
+  <a href="https://fluent2.microsoft.design/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/brands/microsoft-dark.svg"><img src="docs/media/brands/microsoft.svg" width="120" alt="Microsoft Fluent 2"></picture></a>
+  <a href="https://carbondesignsystem.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/brands/ibm-dark.svg"><img src="docs/media/brands/ibm.svg" width="120" alt="IBM Carbon"></picture></a>
+  <a href="https://atlassian.design/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/brands/atlassian-dark.svg"><img src="docs/media/brands/atlassian.svg" width="120" alt="Atlassian Design System"></picture></a>
+  <a href="https://ant.design/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/brands/antdesign-dark.svg"><img src="docs/media/brands/antdesign.svg" width="120" alt="Ant Design"></picture></a>
+</p>
 
 ## Install
+
+**The easy way: paste this to your agent**
+
+```text
+Install the Mensura skill from https://github.com/yanmcs/mensura so you can use it in all my projects. Copy the whole folder skills/mensura from that repo into your own personal skills folder (Claude Code: ~/.claude/skills, Codex: ~/.agents/skills, Antigravity: ~/.gemini/config/skills). If a mensura folder is already there, ask me before replacing it. Change nothing else. Then tell me where you put it and whether I need to start a new session.
+```
+
+**Claude Code**, as a plugin:
+
+```bash
+claude plugin install mensura --marketplace yanmcs/mensura
+```
+
+**Codex**, typed in a session:
+
+```text
+$skill-installer install https://github.com/yanmcs/mensura/tree/main/skills/mensura
+```
+
+**Any agent**, with npm:
 
 ```bash
 npx skills add yanmcs/mensura
 ```
 
-The [`skills`](https://github.com/vercel-labs/skills) installer asks which agents to install for. To do it by hand, copy the folder `skills/mensura` to where your agent looks for skills:
+<details>
+<summary>By hand, for one project, older versions, and updates</summary>
 
-| Agent | In one project | For all projects |
+**By hand.** Use the folder your agent reads:
+
+| Agent | All projects | One project |
 | --- | --- | --- |
-| Claude Code | `.claude/skills/` | `~/.claude/skills/` |
-| Codex | `.agents/skills/` | `~/.agents/skills/` |
-| Antigravity | `.agents/skills/` | `~/.agents/skills/` or `~/.gemini/config/skills/` |
+| Claude Code | `~/.claude/skills/` | `.claude/skills/` |
+| Codex | `~/.agents/skills/` | `.agents/skills/` |
+| Antigravity | `~/.gemini/config/skills/` | `.agents/skills/` |
 
-Other agents that support the [Agent Skills](https://agentskills.io) format usually read one of these folders too; check their docs. Muse Code [reportedly](https://www.withone.ai/blog/muse-code-skills-not-mcp/md) reads `~/.claude/skills/` and `~/.agents/skills/`, but we found no official page that confirms it. So far the skill has only been tested with Claude.
+```bash
+git clone https://github.com/yanmcs/mensura
+mkdir -p ~/.claude/skills && cp -r mensura/skills/mensura ~/.claude/skills/
+```
 
-## AI mistakes it fixes
+**Older Claude Code**, without `--marketplace`:
 
-These happen in hand-written pages too, but they are easy to get when an agent chooses each size and gap one element at a time.
+```bash
+claude plugin marketplace add yanmcs/mensura
+claude plugin install mensura@yanmcs
+```
+
+**One project only:** add `--scope project` to the Claude Code command.
+
+**Update the plugin:** `claude plugin update mensura@yanmcs`
+
+</details>
+
+The page checker needs Node 22 or later and Chrome, Chromium or Edge. So far the skill's results have only been tested with Claude.
+
+## Use
+
+Type `/mensura` with what you want (`$mensura` in Codex), or just ask in your own words. If you installed the plugin and `/mensura` doesn't appear, use `/mensura:mensura`.
+
+```text
+/mensura an AI built this page, fix the hierarchy and layout
+/mensura audit the checkout page, don't change anything
+/mensura this table runs off the screen on my phone
+```
+
+<details>
+<summary>More things to ask</summary>
+
+**Check without changing anything**
+
+- `What did the AI get wrong in the hierarchy of this page?`
+- `Which buttons are too small to tap on a phone?`
+- `Is all the text on the pricing page readable enough?`
+
+**Fix one thing**
+
+- `Everything on this page has the same weight. Make the right thing stand out.`
+- `This dashboard has too many main buttons. Fix it.`
+- `Fix the spacing so I can see what belongs together.`
+- `The search box, filters and buttons are all different heights. Make them match.`
+
+**Set up rules, so the next page matches**
+
+- `Which design system fits this project? Set it up and write DESIGN.md.`
+- `Use Fluent 2 spacing and type sizes here, but keep our colours and font.`
+- `Add a billing page that follows DESIGN.md.`
+
+**Ask about the guidelines**
+
+- `What do Material, Apple and Carbon say about touch targets?`
+- `Does Apple publish a spacing scale?`
+
+</details>
+
+## What it fixes
 
 **Hierarchy**
 
@@ -55,67 +143,29 @@ These happen in hand-written pages too, but they are easy to get when an agent c
 | Small pale grey text | Measures the contrast and darkens what fails |
 | New one-off values with every prompt | Writes the rules in `DESIGN.md`, so the next page matches |
 
-## What it can do
-
-| Capability | What the agent does |
-| --- | --- |
-| **Fix a page** | Corrects the hierarchy, spacing, alignment, sizes and contrast without restyling it |
-| **Build a page** | Settles what leads, what belongs together and how it works on a phone before writing code |
-| **Rework for phones and tablets** | Rearranges the layout at each width, with targets large enough to tap |
-| **Clean up one-off values** | Replaces them with a short list of shared tokens |
-| **Written rules** | Creates a `DESIGN.md` that people and other agents can follow |
-| **Audits** | Lists problems with the measured value, the rule, its source and the fix, without touching your files |
-| **Guideline questions** | Answers what each system recommends, with links, and says when a system publishes nothing |
-
 It does not choose colours, fonts, logos or illustrations, and it does not write native iOS or Android code.
 
-## What you can ask
+## More pages an AI made
 
-Ask in your own words. The skill should start by itself.
+Same method: one sentence to Claude Haiku, then one request to Claude with Mensura. We made three pages and show all three.
 
-**Check a page without changing it**
-
-- `Audit the checkout page against UI guidelines. Don't change anything.`
-- `An AI built this page. What did it get wrong in the hierarchy and layout?`
-- `Which buttons are too small to tap on a phone?`
-- `Is all the text on the pricing page readable enough?`
-
-**Fix one thing**
-
-- `Everything on this page has the same weight. Fix the hierarchy.`
-- `This dashboard has too many main buttons and nothing stands out. Fix it.`
-- `Fix the spacing on the settings page so I can see what belongs together.`
-- `The filters, search box and buttons are all different heights. Make them match.`
-- `This table runs off the screen on my phone. Fix the layout and keep the style.`
-
-**Set up rules for a project**
-
-- `Which design system fits this project? Set it up and write DESIGN.md.`
-- `Use Fluent 2 spacing and type sizes here, but keep our colours and font.`
-- `Move every page to the tokens in DESIGN.md, then check them all.`
-
-**Build with the rules**
-
-- `Add a billing page that follows DESIGN.md.`
-- `Build the orders table with Carbon's row heights and spacing.`
-
-**Ask about the guidelines**
-
-- `What do Material, Apple and Carbon say about touch targets?`
-- `How does Atlassian's grid change between phone and desktop?`
-- `Does Apple publish a spacing scale?`
-
-If it doesn't start, name it. Codex CLI chooses skills by name only by default, so naming it helps there:
-
-| Agent | Type |
+| What the AI made | After Mensura |
 | --- | --- |
-| Claude Code | `/mensura audit the checkout page` |
-| Codex | `$mensura audit the checkout page` |
-| Antigravity | `/mensura audit the checkout page` |
+| ![Invoicing dashboard where four figures have the same size](docs/media/ai-invoices-before.png) | ![The same dashboard, where the overdue amount leads](docs/media/ai-invoices-after.png) |
+| **Invoicing.** Four equal figures, and the title 40px left of the cards | The overdue amount leads at 32px, and one shared edge. On phones, chart labels went from 4.9px to 12px. [Files](examples/ai-invoices) |
+| ![Order page with a large empty area and headings that all look alike](docs/media/ai-shop-before.png) | ![The same order page with clear headings and no empty area](docs/media/ai-shop-after.png) |
+| **Order details.** Every heading looks the same, with 437px of empty space under the items | The order number and total lead, subheadings step down, and the gap is gone. [Files](examples/ai-shop) |
+
+The AI pages were decent to begin with, and results vary from run to run.
 
 ## The guidelines, measured
 
-We wrote two sample pages with typical layout problems and gave each one to Claude with this skill and a single request, such as `Fix the hierarchy, spacing and alignment on this landing page, and make it work on phones.` The numbers were read from the pages in a browser. Most of these pictures are greyed out so the measurements stand out.
+[![Hierarchy, spacing, alignment and contrast measured on two pages, before and after](docs/media/guidelines.gif)](https://cdn.jsdelivr.net/gh/yanmcs/mensura@c1a9f688dcff382d690326999617ed99ab3db6c6/docs/media/guidelines.mp4)
+
+<sub>These two sample pages are ours, with typical mistakes put in on purpose. [Watch as video](https://cdn.jsdelivr.net/gh/yanmcs/mensura@c1a9f688dcff382d690326999617ed99ab3db6c6/docs/media/guidelines.mp4) or see the [files](examples)</sub>
+
+<details>
+<summary>See all seven: hierarchy, spacing, alignment, control sizes, contrast, phone layout, consistency</summary>
 
 ![Hierarchy. Before: page title 18px, section title 21px, body text 13px. After: 24, 16 and 14px](docs/media/hierarchy.png)
 
@@ -137,17 +187,10 @@ These are the desktop sizes. On phones and tablets the same controls are 44px hi
 
 ![Consistency. Before: 11 spacing values, 9 text sizes, 4 corner radii and 4 control heights. After: 5, 4, 3 and 1](docs/media/consistency.png)
 
-Alignment shows the landing page. The others show the team page.
+</details>
 
-The [`examples/`](examples) folder has both versions of each page and the `DESIGN.md` each run wrote:
-
-| Page | System used | Why |
-| --- | --- | --- |
-| [Team members](examples/team) | Ant Design | An admin table with filters |
-| [Landing page](examples/landing) | Material 3 | A consumer page people often open on a phone |
-| [Orders](examples/orders) | None added | The project already had its own spacing values, so the skill kept them. Made with an earlier version of the skill |
-
-## Sample answers
+<details>
+<summary>See a real audit and a guideline answer</summary>
 
 Shortened from real runs, with one source link corrected.
 
@@ -175,7 +218,7 @@ Shortened from real runs, with one source link corrected.
 > | [Apple HIG](https://developer.apple.com/design/human-interface-guidelines/buttons) | 44 x 44pt tap area |
 > | [Carbon](https://www.carbondesignsystem.com/building-blocks/foundations/icons/guidelines) | 44px, for interactive icons only |
 
-Results vary from run to run, and a strong model already knows many of these rules. What the skill adds is one system per project, written down, and a check of the real page.
+</details>
 
 ## How it works
 
@@ -190,12 +233,12 @@ Results vary from run to run, and a strong model already knows many of these rul
    | Productivity or document tool | Fluent 2 | Atlassian |
    | Team collaboration, planning | Atlassian | Fluent 2 |
 
-3. **Writes it down** in `DESIGN.md` and your token file, and adds a short note to `AGENTS.md` or `CLAUDE.md` so later sessions follow the same rules. Commit them, so your teammates and their agents do too.
-4. **Builds, renders, measures and fixes**, at phone, tablet and desktop widths.
+3. **Writes it down** in `DESIGN.md` and your token file, and adds a short note to `AGENTS.md` or `CLAUDE.md` so later sessions follow the same rules.
+4. **Builds, measures and fixes** the real page at phone, tablet and desktop widths.
 
 ## The page checker
 
-The skill includes a checker you can also run yourself. It has no dependencies: it needs Node 22 or later and Chrome, Chromium or Edge.
+You can also run the checker yourself. It has no dependencies.
 
 ```bash
 node skills/mensura/scripts/check.mjs http://localhost:3000
@@ -204,6 +247,9 @@ node skills/mensura/scripts/check.mjs http://localhost:3000
 [![The checker lists 20 findings on the old orders page, then none on the fixed one](docs/media/checker.gif)](https://cdn.jsdelivr.net/gh/yanmcs/mensura@04d61c80fb9b2c489775aa24176025bafd6b15f6/docs/media/checker.mp4)
 
 <sub>Its real output on the [orders page](examples/orders), at phone width: 20 findings before, none after. [Watch as video](https://cdn.jsdelivr.net/gh/yanmcs/mensura@04d61c80fb9b2c489775aa24176025bafd6b15f6/docs/media/checker.mp4)</sub>
+
+<details>
+<summary>Options, what it reports, and what it misses</summary>
 
 More ways to run it:
 
@@ -232,6 +278,8 @@ It saves screenshots at 375, 768 and 1280px and reports:
 
 It does not look inside shadow DOM, and it can miss columns that drift between rows or text cramped against a coloured block. It also cannot tell whether the right thing stands out, which is why the skill makes the agent look at the screenshots too.
 
+</details>
+
 ## Where the numbers come from
 
 Each file in [`references/`](skills/mensura/references) was written from the official docs and token packages on 25 December 2026, then checked against them a second time. Each lists its sources, and what the company does **not** publish. Some things you may have heard are not in the docs:
@@ -250,4 +298,4 @@ node --test test/*.test.mjs
 
 ## Licence and trademarks
 
-The text and code here are under the [MIT licence](LICENSE). This is an independent project, not affiliated with or endorsed by Apple, Google, Microsoft, IBM, Atlassian or Ant Group. Their names and trademarks belong to them, and their design systems, fonts and icons have their own licences.
+The text and code here are under the [MIT licence](LICENSE). This is an independent project, not affiliated with or endorsed by Apple, Google, Microsoft, IBM, Atlassian or Ant Group. Their names, logos and trademarks belong to them and are shown only to say where the guidelines come from, and their design systems, fonts and icons have their own licences.

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appointments - Riverside Vet Clinic</title>
+<style>
+  :root {
+    --bg: #f5f7f6;
+    --panel: #ffffff;
+    --ink: #1d2a26;
+    --muted: #6b7a74;
+    --line: #e1e7e4;
+    --brand: #2f7d6d;
+    --brand-ink: #ffffff;
+    --warn: #a26b1c;
+    --done: #4a6fa5;
+    --cancel: #a33b3b;
+
+    /* Structure: see DESIGN.md */
+    --space-xxs: 4px;
+    --space-xs: 8px;
+    --space-sm: 12px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --radius-md: 6px;
+    --radius-lg: 10px;
+    --radius-pill: 999px;
+    --text-sm: 12px;
+    --text-base: 14px;
+    --text-field: 14px;
+    --text-heading: 20px;
+    --text-title: 28px;
+    --control: 32px;
+    --page-margin: var(--space-lg);
+    --container: 1100px;
+    --form-width: 304px;
+    --badge-col: 76px;
+  }
+  /* Fingers: bigger controls, and 16px fields so iOS does not zoom on focus. */
+  @media (max-width: 767.98px), (pointer: coarse) {
+    :root { --control: 44px; --text-field: 16px; }
+  }
+  @media (max-width: 767.98px) {
+    :root { --page-margin: var(--space-md); --text-title: 20px; --text-heading: 16px; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: var(--text-base)/1.5714 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+  }
+  header { background: var(--panel); border-bottom: 1px solid var(--line); }
+  .header-inner {
+    max-width: var(--container); margin: 0 auto; padding: var(--space-md) var(--page-margin);
+    display: flex; align-items: baseline; justify-content: space-between;
+    flex-wrap: wrap; gap: var(--space-xxs) var(--space-md);
+  }
+  header h1 { margin: 0; font-size: var(--text-title); line-height: 1.3; }
+  header .date { color: var(--muted); }
+  main {
+    max-width: var(--container); margin: 0 auto; padding: var(--space-lg) var(--page-margin);
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg);
+  }
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-md); }
+  /* Tablets: size stats to their content, or "10:15 AM Juniper" wraps. */
+  @media (max-width: 1023.98px) { .stats { grid-template-columns: repeat(4, auto); } }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--space-sm) var(--space-md); }
+  .stat .label { color: var(--muted); }
+  .stat .value { font-size: var(--text-heading); line-height: 1.4; font-weight: 600; overflow-wrap: anywhere; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); align-items: start; }
+  @media (min-width: 1024px) { .grid { grid-template-columns: minmax(0, 1fr) var(--form-width); } }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--space-md); }
+  .card h2 { margin: 0; font-size: var(--text-heading); line-height: var(--control); }
+  #add-title { margin-bottom: var(--space-xs); }
+  .toolbar { display: flex; gap: var(--space-xs); align-items: center; margin-bottom: var(--space-xs); }
+  .toolbar h2 { margin-right: auto; }
+  .toolbar input { width: auto; min-width: 0; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: var(--space-sm) var(--space-xs); border-bottom: 1px solid var(--line); vertical-align: middle; }
+  th:first-child, td:first-child { padding-left: 0; }
+  th:last-child, td:last-child { padding-right: 0; }
+  tbody tr:last-child td { border-bottom: 0; }
+  th { font-size: var(--text-sm); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; }
+  .time, .vet { white-space: nowrap; }
+  .time { font-variant-numeric: tabular-nums; }
+  .patient { overflow-wrap: anywhere; }
+  td .sub { color: var(--muted); }
+  .status { width: 0; }
+  .status-inner { display: grid; grid-template-columns: var(--badge-col) auto; gap: var(--space-xs); align-items: center; justify-content: start; }
+  .badge { justify-self: start; padding: 0 var(--space-xs); border-radius: var(--radius-pill); font-size: var(--text-sm); line-height: 20px; font-weight: 600; color: #fff; }
+  .s-booked { background: var(--brand); }
+  .s-waiting { background: var(--warn); }
+  .s-done { background: var(--done); }
+  .s-cancelled { background: var(--cancel); }
+  button, input, select { font: inherit; min-height: var(--control); border-radius: var(--radius-md); }
+  button {
+    cursor: pointer; padding: 0 var(--space-md); white-space: nowrap;
+    border: 1px solid var(--brand); background: var(--brand); color: var(--brand-ink);
+  }
+  button.ghost { background: transparent; color: var(--brand); }
+  button.small { padding: 0 var(--space-xs); }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  form { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(240px, 34%), 1fr)); gap: var(--space-md); }
+  .wide { grid-column: 1 / -1; }
+  label { display: grid; align-content: start; gap: var(--space-xxs); color: var(--muted); }
+  input, select {
+    font-size: var(--text-field); color: var(--ink); padding: 0 var(--space-xs);
+    border: 1px solid var(--line); background: #fff; width: 100%; min-width: 0;
+  }
+  .error { color: var(--cancel); }
+  .error:empty { display: none; }
+  .empty { color: var(--muted); margin: 0; padding: var(--space-md) 0; }
+
+  /* Phones: stats become one list, each table row becomes a block with its action on the right. */
+  @media (max-width: 767.98px) {
+    .stats { grid-template-columns: minmax(0, 1fr); gap: 0; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--space-xxs) var(--space-md); }
+    .stat { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-md); padding: var(--space-xs) 0; background: none; border: 0; border-radius: 0; }
+    .stat + .stat { border-top: 1px solid var(--line); }
+    .stat .label { flex: none; }
+    .stat .value { text-align: right; }
+    table, tbody { display: block; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    tbody tr {
+      display: grid; grid-template-columns: auto 1fr auto; column-gap: var(--space-sm);
+      padding: var(--space-sm) 0; border-bottom: 1px solid var(--line);
+    }
+    tbody tr:last-child { border-bottom: 0; padding-bottom: 0; }
+    td { padding: 0; border: 0; }
+    .time, .patient { grid-column: 1 / 3; }
+    .vet { grid-column: 2; }
+    .status { grid-column: 3; grid-row: 1 / 4; width: auto; }
+    .status-inner { height: 100%; grid-template-columns: auto; justify-content: stretch; align-content: space-between; }
+    .status .badge { justify-self: end; }
+    #add-title { line-height: 1.4; }
+  }
+  /* Narrowest phones: the date no longer fits beside the title, nor the vet beside the reason. */
+  @media (max-width: 374.98px) {
+    .toolbar { flex-wrap: wrap; }
+    .toolbar h2 { flex-basis: 100%; line-height: 1.4; }
+    .toolbar input { flex: 1; }
+    .vet { grid-column: 1 / 3; }
+    .status { grid-row: 1 / 5; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+  <h1>Riverside Vet Clinic &middot; Appointments</h1>
+  <span class="date" id="today-label"></span>
+  </div>
+</header>
+
+<main>
+  <section class="stats" aria-label="Today's stats">
+    <div class="stat"><div class="label">Today's appointments</div><div class="value" id="stat-total">0</div></div>
+    <div class="stat"><div class="label">Booked / waiting</div><div class="value" id="stat-open">0</div></div>
+    <div class="stat"><div class="label">Completed</div><div class="value" id="stat-done">0</div></div>
+    <div class="stat"><div class="label">Next up</div><div class="value" id="stat-next">-</div></div>
+  </section>
+
+  <div class="grid">
+    <section class="card" aria-labelledby="sched-title">
+      <div class="toolbar">
+        <h2 id="sched-title">Schedule</h2>
+        <input type="date" id="day" aria-label="Day to show">
+        <button class="ghost small" id="today-btn" type="button">Today</button>
+      </div>
+      <div id="schedule"></div>
+    </section>
+
+    <section class="card" aria-labelledby="add-title">
+      <h2 id="add-title">New appointment</h2>
+      <form id="add-form" novalidate>
+        <label>Pet name
+          <input name="pet" required maxlength="40" autocomplete="off">
+        </label>
+        <label>Owner
+          <input name="owner" required maxlength="60" autocomplete="off">
+        </label>
+        <label class="wide">Owner email (optional)
+          <input name="email" type="email" maxlength="80" placeholder="owner@example.com">
+        </label>
+        <label>Reason
+          <select name="reason">
+            <option>Checkup</option>
+            <option>Vaccination</option>
+            <option>Dental</option>
+            <option>Sick visit</option>
+            <option>Surgery consult</option>
+          </select>
+        </label>
+        <label>Vet
+          <select name="vet">
+            <option>Dr. Patel</option>
+            <option>Dr. Moreno</option>
+            <option>Dr. Chen</option>
+          </select>
+        </label>
+        <label>Date
+          <input name="date" type="date" required>
+        </label>
+        <label>Time
+          <input name="time" type="time" required step="900">
+        </label>
+        <div class="error wide" id="form-error" role="alert"></div>
+        <button class="wide" type="submit">Add appointment</button>
+      </form>
+    </section>
+  </div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var STATUSES = ["Booked", "Waiting", "Done", "Cancelled"];
+  var STATUS_CLASS = { Booked: "s-booked", Waiting: "s-waiting", Done: "s-done", Cancelled: "s-cancelled" };
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function isoDate(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function todayISO() { return isoDate(new Date()); }
+  function offsetISO(days) { var d = new Date(); d.setDate(d.getDate() + days); return isoDate(d); }
+
+  // Made-up sample data. Owners use example.com addresses only.
+  var appointments = [
+    { id: 1, date: todayISO(), time: "08:30", pet: "Biscuit", species: "Dog", owner: "Maria Lopez", email: "maria@example.com", reason: "Checkup", vet: "Dr. Patel", status: "Done" },
+    { id: 2, date: todayISO(), time: "09:00", pet: "Whiskers", species: "Cat", owner: "Tom Reed", email: "tom@example.com", reason: "Vaccination", vet: "Dr. Moreno", status: "Done" },
+    { id: 3, date: todayISO(), time: "10:15", pet: "Juniper", species: "Rabbit", owner: "Aisha Khan", email: "aisha@example.com", reason: "Sick visit", vet: "Dr. Chen", status: "Waiting" },
+    { id: 4, date: todayISO(), time: "11:00", pet: "Atlas", species: "Dog", owner: "Ben Okafor", email: "ben@example.com", reason: "Dental", vet: "Dr. Patel", status: "Booked" },
+    { id: 5, date: todayISO(), time: "13:30", pet: "Mochi", species: "Cat", owner: "Yuki Sato", email: "", reason: "Surgery consult", vet: "Dr. Moreno", status: "Booked" },
+    { id: 6, date: todayISO(), time: "15:45", pet: "Pepper", species: "Dog", owner: "Lena Fischer", email: "lena@example.com", reason: "Checkup", vet: "Dr. Chen", status: "Cancelled" },
+    { id: 7, date: offsetISO(1), time: "09:30", pet: "Olive", species: "Cat", owner: "Sam Ortiz", email: "sam@example.com", reason: "Checkup", vet: "Dr. Patel", status: "Booked" }
+  ];
+  var nextId = 8;
+
+  var dayInput = document.getElementById("day");
+  var scheduleEl = document.getElementById("schedule");
+  var form = document.getElementById("add-form");
+  var formError = document.getElementById("form-error");
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function fmtTime(t) {
+    var parts = t.split(":").map(Number);
+    var h = parts[0], m = parts[1];
+    var ap = h >= 12 ? "PM" : "AM";
+    var h12 = ((h + 11) % 12) + 1;
+    return h12 + ":" + pad(m) + " " + ap;
+  }
+
+  function fmtLabel(iso) {
+    var p = iso.split("-").map(Number);
+    return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+  }
+
+  function renderStats() {
+    var today = todayISO();
+    var list = appointments.filter(function (a) { return a.date === today && a.status !== "Cancelled"; });
+    var done = list.filter(function (a) { return a.status === "Done"; }).length;
+    var open = list.length - done;
+    var now = new Date();
+    var nowT = pad(now.getHours()) + ":" + pad(now.getMinutes());
+    var next = list
+      .filter(function (a) { return a.status !== "Done" && a.time >= nowT; })
+      .sort(function (a, b) { return a.time < b.time ? -1 : 1; })[0];
+    document.getElementById("stat-total").textContent = list.length;
+    document.getElementById("stat-open").textContent = open;
+    document.getElementById("stat-done").textContent = done;
+    document.getElementById("stat-next").textContent = next ? fmtTime(next.time) + " " + next.pet : "None";
+  }
+
+  function renderSchedule() {
+    var day = dayInput.value;
+    var rows = appointments
+      .filter(function (a) { return a.date === day; })
+      .sort(function (a, b) { return a.time < b.time ? -1 : a.time > b.time ? 1 : 0; });
+
+    if (!rows.length) {
+      scheduleEl.innerHTML = '<p class="empty">No appointments on this day.</p>';
+      return;
+    }
+
+    // Explicit roles: the phone layout changes display, which can drop table semantics.
+    var html = '<table role="table"><thead role="rowgroup"><tr role="row">' +
+      ["Time", "Patient", "Reason", "Vet", "Status"].map(function (h) { return '<th role="columnheader">' + h + "</th>"; }).join("") +
+      '</tr></thead><tbody role="rowgroup">';
+    rows.forEach(function (a) {
+      var next = STATUSES.indexOf(a.status) + 1;
+      var nextStatus = STATUSES[next % STATUSES.length];
+      html += '<tr role="row">' +
+        '<td role="cell" class="time">' + fmtTime(a.time) + "</td>" +
+        '<td role="cell" class="patient"><strong>' + esc(a.pet) + '</strong><div class="sub">' + esc(a.species) + " &middot; " + esc(a.owner) + "</div></td>" +
+        '<td role="cell">' + esc(a.reason) + "</td>" +
+        '<td role="cell" class="vet">' + esc(a.vet) + "</td>" +
+        '<td role="cell" class="status"><div class="status-inner"><span class="badge ' + STATUS_CLASS[a.status] + '">' + esc(a.status) + "</span> " +
+        '<button class="ghost small" type="button" data-id="' + a.id + '" data-next="' + esc(nextStatus) + '">Set ' + esc(nextStatus) + "</button></div></td>" +
+        "</tr>";
+    });
+    html += "</tbody></table>";
+    scheduleEl.innerHTML = html;
+  }
+
+  function render() {
+    document.getElementById("today-label").textContent = fmtLabel(todayISO());
+    renderStats();
+    renderSchedule();
+  }
+
+  scheduleEl.addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-id]");
+    if (!btn) return;
+    var appt = appointments.find(function (a) { return a.id === Number(btn.dataset.id); });
+    if (appt) {
+      appt.status = btn.dataset.next;
+      render();
+    }
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = new FormData(form);
+    var data = {};
+    f.forEach(function (v, k) { data[k] = String(v).trim(); });
+
+    if (!data.pet || !data.owner || !data.date || !data.time) {
+      formError.textContent = "Pet, owner, date and time are required.";
+      return;
+    }
+    if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+      formError.textContent = "That email address does not look right.";
+      return;
+    }
+    var clash = appointments.some(function (a) {
+      return a.date === data.date && a.time === data.time && a.vet === data.vet && a.status !== "Cancelled";
+    });
+    if (clash) {
+      formError.textContent = data.vet + " already has an appointment at that time.";
+      return;
+    }
+
+    appointments.push({
+      id: nextId++, date: data.date, time: data.time, pet: data.pet, species: "Pet",
+      owner: data.owner, email: data.email, reason: data.reason, vet: data.vet, status: "Booked"
+    });
+    formError.textContent = "";
+    form.reset();
+    dayInput.value = data.date;
+    render();
+  });
+
+  dayInput.value = todayISO();
+  document.getElementById("today-btn").addEventListener("click", function () {
+    dayInput.value = todayISO();
+    renderSchedule();
+  });
+  dayInput.addEventListener("change", renderSchedule);
+
+  render();
+})();
+</script>
+</body>
+</html>

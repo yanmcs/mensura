@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appointments - Riverside Vet Clinic</title>
+<style>
+  :root {
+    --bg: #f5f7f6;
+    --panel: #ffffff;
+    --ink: #1d2a26;
+    --muted: #6b7a74;
+    --line: #e1e7e4;
+    --brand: #2f7d6d;
+    --brand-ink: #ffffff;
+    --warn: #b7791f;
+    --done: #4a6fa5;
+    --cancel: #a33b3b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+  }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 24px; background: var(--panel); border-bottom: 1px solid var(--line);
+    flex-wrap: wrap; gap: 12px;
+  }
+  header h1 { margin: 0; font-size: 20px; }
+  header .date { color: var(--muted); }
+  main { max-width: 1100px; margin: 0 auto; padding: 24px; display: grid; gap: 20px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .stat .label { color: var(--muted); font-size: 13px; }
+  .stat .value { font-size: 26px; font-weight: 600; margin-top: 4px; }
+  .grid { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  .card h2 { margin: 0 0 12px; font-size: 16px; }
+  .toolbar { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+  .toolbar input[type=date] { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; }
+  td .sub { color: var(--muted); font-size: 13px; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #fff; }
+  .s-booked { background: var(--brand); }
+  .s-waiting { background: var(--warn); }
+  .s-done { background: var(--done); }
+  .s-cancelled { background: var(--cancel); }
+  button {
+    font: inherit; cursor: pointer; border-radius: 6px; padding: 7px 12px;
+    border: 1px solid var(--brand); background: var(--brand); color: var(--brand-ink);
+  }
+  button.ghost { background: transparent; color: var(--brand); }
+  button.small { padding: 3px 8px; font-size: 13px; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  form { display: grid; gap: 10px; }
+  label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+  input, select {
+    font: inherit; color: var(--ink); padding: 7px 9px;
+    border: 1px solid var(--line); border-radius: 6px; background: #fff; width: 100%;
+  }
+  .error { color: var(--cancel); font-size: 13px; min-height: 1em; }
+  .empty { color: var(--muted); padding: 16px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Riverside Vet Clinic &middot; Appointments</h1>
+  <span class="date" id="today-label"></span>
+</header>
+
+<main>
+  <section class="stats" aria-label="Today's stats">
+    <div class="stat"><div class="label">Today's appointments</div><div class="value" id="stat-total">0</div></div>
+    <div class="stat"><div class="label">Booked / waiting</div><div class="value" id="stat-open">0</div></div>
+    <div class="stat"><div class="label">Completed</div><div class="value" id="stat-done">0</div></div>
+    <div class="stat"><div class="label">Next up</div><div class="value" id="stat-next">-</div></div>
+  </section>
+
+  <div class="grid">
+    <section class="card" aria-labelledby="sched-title">
+      <div class="toolbar">
+        <h2 id="sched-title" style="margin:0 12px 0 0">Schedule</h2>
+        <input type="date" id="day" aria-label="Day to show">
+        <button class="ghost small" id="today-btn" type="button">Today</button>
+      </div>
+      <div id="schedule"></div>
+    </section>
+
+    <section class="card" aria-labelledby="add-title">
+      <h2 id="add-title">New appointment</h2>
+      <form id="add-form" novalidate>
+        <label>Pet name
+          <input name="pet" required maxlength="40" autocomplete="off">
+        </label>
+        <label>Owner
+          <input name="owner" required maxlength="60" autocomplete="off">
+        </label>
+        <label>Owner email (optional)
+          <input name="email" type="email" maxlength="80" placeholder="owner@example.com">
+        </label>
+        <label>Reason
+          <select name="reason">
+            <option>Checkup</option>
+            <option>Vaccination</option>
+            <option>Dental</option>
+            <option>Sick visit</option>
+            <option>Surgery consult</option>
+          </select>
+        </label>
+        <label>Vet
+          <select name="vet">
+            <option>Dr. Patel</option>
+            <option>Dr. Moreno</option>
+            <option>Dr. Chen</option>
+          </select>
+        </label>
+        <label>Date
+          <input name="date" type="date" required>
+        </label>
+        <label>Time
+          <input name="time" type="time" required step="900">
+        </label>
+        <div class="error" id="form-error" role="alert"></div>
+        <button type="submit">Add appointment</button>
+      </form>
+    </section>
+  </div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var STATUSES = ["Booked", "Waiting", "Done", "Cancelled"];
+  var STATUS_CLASS = { Booked: "s-booked", Waiting: "s-waiting", Done: "s-done", Cancelled: "s-cancelled" };
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function isoDate(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function todayISO() { return isoDate(new Date()); }
+  function offsetISO(days) { var d = new Date(); d.setDate(d.getDate() + days); return isoDate(d); }
+
+  // Made-up sample data. Owners use example.com addresses only.
+  var appointments = [
+    { id: 1, date: todayISO(), time: "08:30", pet: "Biscuit", species: "Dog", owner: "Maria Lopez", email: "maria@example.com", reason: "Checkup", vet: "Dr. Patel", status: "Done" },
+    { id: 2, date: todayISO(), time: "09:00", pet: "Whiskers", species: "Cat", owner: "Tom Reed", email: "tom@example.com", reason: "Vaccination", vet: "Dr. Moreno", status: "Done" },
+    { id: 3, date: todayISO(), time: "10:15", pet: "Juniper", species: "Rabbit", owner: "Aisha Khan", email: "aisha@example.com", reason: "Sick visit", vet: "Dr. Chen", status: "Waiting" },
+    { id: 4, date: todayISO(), time: "11:00", pet: "Atlas", species: "Dog", owner: "Ben Okafor", email: "ben@example.com", reason: "Dental", vet: "Dr. Patel", status: "Booked" },
+    { id: 5, date: todayISO(), time: "13:30", pet: "Mochi", species: "Cat", owner: "Yuki Sato", email: "", reason: "Surgery consult", vet: "Dr. Moreno", status: "Booked" },
+    { id: 6, date: todayISO(), time: "15:45", pet: "Pepper", species: "Dog", owner: "Lena Fischer", email: "lena@example.com", reason: "Checkup", vet: "Dr. Chen", status: "Cancelled" },
+    { id: 7, date: offsetISO(1), time: "09:30", pet: "Olive", species: "Cat", owner: "Sam Ortiz", email: "sam@example.com", reason: "Checkup", vet: "Dr. Patel", status: "Booked" }
+  ];
+  var nextId = 8;
+
+  var dayInput = document.getElementById("day");
+  var scheduleEl = document.getElementById("schedule");
+  var form = document.getElementById("add-form");
+  var formError = document.getElementById("form-error");
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function fmtTime(t) {
+    var parts = t.split(":").map(Number);
+    var h = parts[0], m = parts[1];
+    var ap = h >= 12 ? "PM" : "AM";
+    var h12 = ((h + 11) % 12) + 1;
+    return h12 + ":" + pad(m) + " " + ap;
+  }
+
+  function fmtLabel(iso) {
+    var p = iso.split("-").map(Number);
+    return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+  }
+
+  function renderStats() {
+    var today = todayISO();
+    var list = appointments.filter(function (a) { return a.date === today && a.status !== "Cancelled"; });
+    var done = list.filter(function (a) { return a.status === "Done"; }).length;
+    var open = list.length - done;
+    var now = new Date();
+    var nowT = pad(now.getHours()) + ":" + pad(now.getMinutes());
+    var next = list
+      .filter(function (a) { return a.status !== "Done" && a.time >= nowT; })
+      .sort(function (a, b) { return a.time < b.time ? -1 : 1; })[0];
+    document.getElementById("stat-total").textContent = list.length;
+    document.getElementById("stat-open").textContent = open;
+    document.getElementById("stat-done").textContent = done;
+    document.getElementById("stat-next").textContent = next ? fmtTime(next.time) + " " + next.pet : "None";
+  }
+
+  function renderSchedule() {
+    var day = dayInput.value;
+    var rows = appointments
+      .filter(function (a) { return a.date === day; })
+      .sort(function (a, b) { return a.time < b.time ? -1 : a.time > b.time ? 1 : 0; });
+
+    if (!rows.length) {
+      scheduleEl.innerHTML = '<p class="empty">No appointments on this day.</p>';
+      return;
+    }
+
+    var html = '<table><thead><tr><th>Time</th><th>Patient</th><th>Reason</th><th>Vet</th><th>Status</th></tr></thead><tbody>';
+    rows.forEach(function (a) {
+      var next = STATUSES.indexOf(a.status) + 1;
+      var nextStatus = STATUSES[next % STATUSES.length];
+      html += "<tr>" +
+        "<td>" + fmtTime(a.time) + "</td>" +
+        '<td><strong>' + esc(a.pet) + '</strong><div class="sub">' + esc(a.species) + " &middot; " + esc(a.owner) + "</div></td>" +
+        "<td>" + esc(a.reason) + "</td>" +
+        "<td>" + esc(a.vet) + "</td>" +
+        '<td><span class="badge ' + STATUS_CLASS[a.status] + '">' + esc(a.status) + "</span> " +
+        '<button class="ghost small" type="button" data-id="' + a.id + '" data-next="' + esc(nextStatus) + '">Set ' + esc(nextStatus) + "</button></td>" +
+        "</tr>";
+    });
+    html += "</tbody></table>";
+    scheduleEl.innerHTML = html;
+  }
+
+  function render() {
+    document.getElementById("today-label").textContent = fmtLabel(todayISO());
+    renderStats();
+    renderSchedule();
+  }
+
+  scheduleEl.addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-id]");
+    if (!btn) return;
+    var appt = appointments.find(function (a) { return a.id === Number(btn.dataset.id); });
+    if (appt) {
+      appt.status = btn.dataset.next;
+      render();
+    }
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = new FormData(form);
+    var data = {};
+    f.forEach(function (v, k) { data[k] = String(v).trim(); });
+
+    if (!data.pet || !data.owner || !data.date || !data.time) {
+      formError.textContent = "Pet, owner, date and time are required.";
+      return;
+    }
+    if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+      formError.textContent = "That email address does not look right.";
+      return;
+    }
+    var clash = appointments.some(function (a) {
+      return a.date === data.date && a.time === data.time && a.vet === data.vet && a.status !== "Cancelled";
+    });
+    if (clash) {
+      formError.textContent = data.vet + " already has an appointment at that time.";
+      return;
+    }
+
+    appointments.push({
+      id: nextId++, date: data.date, time: data.time, pet: data.pet, species: "Pet",
+      owner: data.owner, email: data.email, reason: data.reason, vet: data.vet, status: "Booked"
+    });
+    formError.textContent = "";
+    form.reset();
+    dayInput.value = data.date;
+    render();
+  });
+
+  dayInput.value = todayISO();
+  document.getElementById("today-btn").addEventListener("click", function () {
+    dayInput.value = todayISO();
+    renderSchedule();
+  });
+  dayInput.addEventListener("change", renderSchedule);
+
+  render();
+})();
+</script>
+</body>
+</html>

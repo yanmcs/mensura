@@ -1,0 +1,12 @@
+{
+  "name": "yanmcs",
+  "description": "Mensura, a skill that fixes the hierarchy and layout mistakes AI makes in your UI",
+  "owner": { "name": "yanmcs" },
+  "plugins": [
+    {
+      "name": "mensura",
+      "source": "./",
+      "description": "Fixes the hierarchy and layout mistakes AI makes in your UI, using published guidelines"
+    }
+  ]
+}

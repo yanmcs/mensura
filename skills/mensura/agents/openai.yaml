@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mensura"
+  short_description: "Fix the hierarchy and layout mistakes AI makes in your UI"
+  default_prompt: "Use $mensura to fix the hierarchy and layout of this page."

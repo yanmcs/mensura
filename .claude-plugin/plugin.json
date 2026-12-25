@@ -1,0 +1,8 @@
+{
+  "name": "mensura",
+  "description": "Fixes the hierarchy and layout mistakes AI makes in your UI, using published guidelines from Apple, Google, Microsoft, IBM, Atlassian and Ant",
+  "author": { "name": "yanmcs", "url": "https://github.com/yanmcs" },
+  "homepage": "https://github.com/yanmcs/mensura",
+  "repository": "https://github.com/yanmcs/mensura",
+  "license": "MIT"
+}
