@@ -16,6 +16,7 @@ const run = (...args) => new Promise((ok) => {
   })
 })
 
+writeFileSync(join(dir, 'tokens.css'), ':root{--space-4:16px}')
 let n = 0
 const page = (html, head = '') => {
   const file = join(dir, `${++n}.html`)
@@ -33,6 +34,25 @@ const cases = [
   ['Tailwind spacing unit', '<p style="padding:13px">x</p><p style="padding:14px">y</p>', 1, /padding 13px/, '<style>:root{--space-4:initial;--spacing:.25rem}</style>'],
   ['an app shell is captured whole', '<main style="height:100vh;overflow:auto"><p style="height:3000px">Long</p></main>', 0, /375-3\.png/],
   ['a page whose script failed', '<div id="root"></div><script>throw new Error("boom")</script>', 1, /blank[^]*/],
+  ['a page title out of line with the content', '<header style="padding:16px"><h1 style="font-size:16px">Team</h1></header><main style="padding:0 40px"><p>Text</p></main>', 1, /header starts at 16px and the content below it at 40px/],
+  ['a table keeps its own cell padding', '<header style="padding:16px"><h1 style="font-size:16px">Team</h1></header><main style="padding:16px"><table><tr><td style="padding:16px">Text</td></tr></table></main>', 0, /no findings/],
+  ['a site header without the page title may sit wider', '<header style="padding:16px">Brand</header><main style="padding:0 40px"><h1 style="font-size:16px">Title</h1></main>', 0, /no findings/, '<style>:root{--space-5:40px}</style>'],
+  ['a painted header in a sidebar layout is still measured', '<div style="padding:0 16px"><header style="padding:16px;border-bottom:1px solid #000"><h1 style="font-size:16px">Team</h1></header><main style="padding:0 40px"><p>Text</p></main></div>', 1, /header starts at 32px and the content below it at 56px/],
+  ['a floating header card level with the content', '<header style="margin:16px;padding:16px;border:1px solid #000"><h1 style="font-size:16px">Team</h1></header><main style="padding:16px"><p>Text</p></main>', 0, /no findings/],
+  ['a logo marked up as the h1', '<header style="padding:16px"><h1 style="font-size:16px"><a href="/">Brand</a></h1></header><main style="padding:0 40px"><p>Text</p></main>', 0, /no findings/, '<style>:root{--space-5:40px}</style>'],
+  ['a title centred with flexbox', '<header style="padding:16px;display:flex;justify-content:center"><h1 style="font-size:16px">Team</h1></header><main style="padding:16px"><p>Text</p></main>', 0, /no findings/],
+  ['a rail beside the content', '<header style="padding:16px;border-bottom:1px solid #000"><h1 style="font-size:16px">Team</h1></header><div style="display:flex"><nav style="width:56px;height:400px;padding:16px 8px">A</nav><main style="padding:16px"><p>Text</p></main></div>', 0, /no findings/, '<style>:root{--space-1:8px}</style>'],
+  ['plan prices are meant to be large', '<h1 style="font-size:16px">Plans</h1><p><b style="font-size:26px">$9</b>/month</p><p><b style="font-size:26px">$29</b>/month</p>', 0, /no findings/, '<style>:root{--text-3:26px}</style>'],
+  ['one figure in two elements', '<h1 style="font-size:16px">Balance</h1><div style="font-size:40px">$1,204<small style="font-size:26px">.50</small></div>', 0, /no findings/, '<style>:root{--text-3:26px;--text-4:40px}</style>'],
+  ['numbered steps', '<h1 style="font-size:16px">How</h1><div style="font-size:26px">01</div><div style="font-size:26px">02</div>', 0, /no findings/, '<style>:root{--text-3:26px}</style>'],
+  ['a dot, hidden text and furigana are not small text', '<p><span style="font-size:8px">●</span><span style="font-size:0">Home</span><ruby>漢<rt>かん</rt></ruby></p>', 0, /no findings/, '<style>:root{--text-0:8px;--text-1:0px}</style>'],
+  ['a chart squashed on one axis', '<svg viewBox="0 0 100 200" width="300" height="80" preserveAspectRatio="none"><text y="50" font-size="12">Jan</text></svg>', 1, /SVG text shows at 4\.8px/],
+  ['tokens in a sheet it cannot read', '<p>x</p>', 0, /could not be read/, '<link rel="stylesheet" href="tokens.css"><style>:root{--space-4:initial}</style>'],
+  ['several figures larger than the title', '<h1 style="font-size:16px">Sales</h1><div style="font-size:26px">$1,204</div><div style="font-size:26px">38%</div>', 1, /several figures \(up to 26px\) are larger than the page title \(16px\) ×2/, '<style>:root{--text-3:26px}</style>'],
+  ['one figure may lead', '<h1 style="font-size:16px">Sales</h1><div style="font-size:26px">$1,204</div><div>38%</div>', 0, /no findings/, '<style>:root{--text-3:26px}</style>'],
+  ['an SVG that shrinks its text', '<svg viewBox="0 0 1000 200" width="100%"><text y="50" font-size="12">Jan</text></svg>', 1, /SVG text shows at 4\.5px/],
+  ['an SVG at its own size', '<svg viewBox="0 0 200 50" width="200" height="50"><text y="30" font-size="12">Jan</text></svg>', 0, /no findings/],
+  ['a page without tokens says what was not checked', '<p>x</p>', 0, /Not checked: space, radius, text values.*\n\nNo findings in what was checked/, '<style>:root{--space-4:initial;--radius-2:initial;--text-2:initial}</style>'],
   ['alert() does not hang', '<p>x</p><script>alert(1)</script>', 0, /no findings/],
 ]
 

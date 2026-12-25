@@ -1,4 +1,4 @@
-// Runs inside the page. Evaluates to a function: audit(options) -> { width, scales, notes, findings: [{ check, detail, count, where }] }
+// Runs inside the page. Evaluates to a function: audit(options) -> { width, scales, unchecked, notes, findings: [{ check, detail, count, where }] }
 // check.mjs calls it for you. With another browser tool, evaluate: (<this file>)({ space: [4, 8], radius: [4], text: [14, 16], target: 24 })
 // Any list you leave out is read from the page's own --space-*, --radius-* and --text-* custom properties.
 (options = {}) => {
@@ -21,6 +21,7 @@
   }
 
   // Resolve tokens through a probe element so rem, calc() and var() all come back as px.
+  let blocked = false
   const tokenScale = (prefix) => {
     const names = new Set()
     const collect = (style) => { for (const p of style) if (p.startsWith(prefix)) names.add(p) }
@@ -33,7 +34,7 @@
     collect(root.style)
     collect(document.body.style)
     for (const sheet of [...document.styleSheets, ...document.adoptedStyleSheets]) {
-      try { walk(sheet.cssRules) } catch { /* cross-origin sheet: not readable */ }
+      try { walk(sheet.cssRules) } catch { blocked = true } // another origin, or a file opened from disk
     }
     const probe = document.body.appendChild(document.createElement('div'))
     probe.style.cssText = 'position:absolute;visibility:hidden'
@@ -57,6 +58,8 @@
     const [unit] = tokenScale('--spacing')
     if (unit) scale.space = Array.from({ length: 200 }, (_, i) => (i * unit) / 2)
   }
+  const missing = Object.keys(scale).filter((key) => !scale[key].length)
+  if (blocked && missing.length) notes.push('a stylesheet could not be read, so its tokens were not found: serve the page over http from one address, or pass the scales')
   const onScale = (list, v) => list.some((s) => Math.abs(s - v) < 0.1)
 
   const visible = (el) => {
@@ -70,10 +73,6 @@
   if (!all.some(hasText) && !document.body.querySelector(MEDIA)) add('blank', 'the page shows no text or media: did it load, or did a script fail?')
   const hosts = all.filter((el) => el.shadowRoot).length
   if (hosts) notes.push(`${hosts} web component(s) use shadow DOM; their insides were not audited`)
-
-  for (const [key, list] of Object.entries(scale)) {
-    if (!list.length) add('setup', `no ${key} scale found, so ${key} values were not checked: pass --${key} with the project's values`)
-  }
 
   // 1. Viewport and horizontal overflow
   if (options.width && Math.abs(width - options.width) > 1) {
@@ -273,7 +272,69 @@
     }
   }
 
-  // 9. Heading order: a lower level should not look bigger than a higher one
+  // 9. A page title in the header should start on the same line as the content below it
+  const header = all.find((el) => el.matches('header, [role=banner]') && !el.parentElement.closest('article, section, aside, dialog') && el.querySelector('h1'))
+  const title = header?.querySelector('h1')
+  if (title && allSet.has(title) && title.textContent.trim() && !title.closest('a') && !title.querySelector('a')) { // a linked h1 is the site's logo
+    const rtl = getComputedStyle(header).direction === 'rtl'
+    const start = (r) => (rtl ? width - r.right : r.left)
+    const loose = (el) => { for (let p = el; p && p !== header && p !== document.body; p = p.parentElement) if (/absolute|fixed/.test(getComputedStyle(p).position)) return true; return false }
+    // Where text, media and painted boxes start. Centred and end-aligned text has no starting line, and a band that touches the screen edge does not count, only what is in it.
+    const edges = (scope) => [scope, ...scope.querySelectorAll('*')].flatMap((el) => {
+      if (loose(el) || el.parentElement.closest('svg')) return []
+      if (el.matches(MEDIA)) return visible(el) ? [start(el.getBoundingClientRect())] : []
+      if (!allSet.has(el)) return []
+      const s = getComputedStyle(el)
+      const out = []
+      if (hasText(el) && !['center', 'end', rtl ? 'left' : 'right'].includes(s.textAlign)) out.push(start(textBox(el)))
+      if (el !== header && (paints(s) || (s.borderTopWidth !== '0px' && rgba(s.borderTopColor)[3] > 0))) out.push(start(el.getBoundingClientRect()))
+      return out
+    }).filter((x) => x >= 1)
+    const pinned = getComputedStyle(header).position === 'fixed'
+    const bottom = header.getBoundingClientRect().bottom
+    const below = []
+    for (let p = header; p !== document.body && !below.length; p = p.parentElement) {
+      for (let k = p.nextElementSibling; k; k = k.nextElementSibling) {
+        if (allSet.has(k) && !k.matches('nav, footer') && (pinned || k.getBoundingClientRect().top >= bottom - 1)) below.push(k)
+      }
+    }
+    const side = [...document.body.querySelectorAll('nav, aside')].some((el) => {
+      const r = el.getBoundingClientRect()
+      return allSet.has(el) && !header.contains(el) && r.height > r.width && r.bottom > bottom && start(r) < width / 2 && below.some((k) => k === el || k.contains(el) || k.previousElementSibling === el)
+    })
+    const from = Math.min(...edges(header))
+    const to = Math.min(...below.flatMap(edges))
+    const off = Math.abs(from - to)
+    const text = textBox(title)
+    const centred = Math.abs(text.left + text.right - width) <= 8
+    // An unpainted table or list has its own indent, so a container that starts on the title's line is enough.
+    const indent = off <= 24 && below.flatMap((k) => [k, ...k.querySelectorAll('*')]).filter((el) => allSet.has(el)).some((el) => {
+      const s = getComputedStyle(el)
+      const x = start(el.getBoundingClientRect())
+      return [x, x + parseFloat(rtl ? s.paddingRight : s.paddingLeft) + parseFloat(rtl ? s.borderRightWidth : s.borderLeftWidth)].some((v) => Math.abs(v - from) <= 4)
+    })
+    // shortcut: past an eighth of the screen it is taken for a deliberate narrow column, so a very wide mismatch is left to the eye.
+    if (off > 4 && off <= width / 8 && !side && !centred && !indent && ![text, header.getBoundingClientRect()].some((r) => Math.abs(start(r) - to) <= 4)) {
+      add('alignment', `the page title's header starts at ${Math.round(from)}px and the content below it at ${Math.round(to)}px`, header)
+    }
+  }
+
+  // 10. Text too small to read. An SVG scales its text with the drawing, so measure the size on screen.
+  const SMALLEST = 10 // Apple's macOS minimum; its iOS minimum is 11
+  const tooSmall = (el, size) => size > 0 && size < SMALLEST - 0.05 && /[\p{L}\d]/u.test(el.textContent) && !el.closest('sup, sub, rt, math, [aria-hidden=true]')
+  for (const el of all) {
+    const size = parseFloat(getComputedStyle(el).fontSize)
+    if (hasText(el) && tooSmall(el, size)) add('text', `${size.toFixed(1)}px is too small to read`, el)
+  }
+  for (const el of document.body.querySelectorAll('svg text, svg tspan, svg textPath, svg foreignObject *')) {
+    if (!hasText(el) || !visible(el) || !visible(el.closest('svg'))) continue
+    const m = (el.getScreenCTM ? el : el.closest('foreignObject')).getScreenCTM()
+    if (!m) continue
+    const size = parseFloat(getComputedStyle(el).fontSize) * Math.min(Math.hypot(m.a, m.b), Math.hypot(m.c, m.d))
+    if (tooSmall(el, size)) add('text', `SVG text shows at ${size.toFixed(1)}px: too small to read`, el)
+  }
+
+  // 11. Heading order: a lower level should not look bigger than a higher one
   const sizes = {}
   for (const h of all.filter((el) => /^h[1-6]$/.test(el.localName))) {
     const level = Number(h.localName[1])
@@ -286,9 +347,26 @@
     if (sizes[lo].max > sizes[hi].min) add('hierarchy', `an h${lo} (${sizes[lo].max}px) is larger than an h${hi} (${sizes[hi].min}px)`)
   }
 
+  // One figure may lead a page. Several that are all clearly larger than the title hide what the page is about.
+  if (sizes[1]) {
+    const isFigure = (text) => /^(\p{Lu}{1,3}\p{Sc}\s?|\p{Lu}{3}\s)?[^\p{L}\d]*\d[^\p{L}\n]*\p{L}*$/u.test(text.trim())
+    const whole = (el) => { while (el.parentElement !== document.body && isFigure(el.parentElement.innerText)) el = el.parentElement; return el } // $1,204 and .50 may be two elements
+    const px = (el) => parseFloat(getComputedStyle(el).fontSize)
+    const large = all.filter((el) => px(el) > sizes[1].max * 1.2
+      && isFigure([...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.data).join(''))
+      && !el.closest('h1, h2, h3, h4, h5, h6, ol, button, time, [aria-hidden=true]')
+      && !/\/\s*(mo|month|yr|year|user|seat)\b|\bper\b/i.test(el.parentElement.textContent)) // plan prices are meant to be large
+    const figures = [...new Set(large.map(whole))]
+    const steps = figures.every((el, i) => Number(el.innerText) === i + 1) // 1, 2, 3 or 01, 02, 03
+    if (figures.length > 1 && !steps) {
+      const detail = `several figures (up to ${Math.max(...large.map(px))}px) are larger than the page title (${sizes[1].max}px)`
+      for (const el of figures) add('hierarchy', detail, el)
+    }
+  }
+
   const scales = Object.fromEntries(Object.entries(scale).map(([key, list]) => [key, {
     from: options[key] ? 'you' : 'page tokens',
     px: [...new Set(list.map((v) => Math.round(v * 10) / 10))].sort((a, b) => a - b),
   }]))
-  return { width, scales, notes, findings: [...findings.values()] }
+  return { width, scales, unchecked: missing, notes, findings: [...findings.values()] }
 }

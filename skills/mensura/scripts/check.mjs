@@ -111,6 +111,7 @@ async function main() {
   const profile = mkdtempSync(join(tmpdir(), 'ui-check-profile-'))
   let child, cdp
   const seen = new Set()
+  const unchecked = new Map()
   // `finally` does not run on a signal, and agents often kill slow commands: do not leave a browser behind.
   for (const [signal, code] of [['SIGINT', 130], ['SIGTERM', 143], ['SIGHUP', 129]]) {
     process.once(signal, () => {
@@ -159,8 +160,9 @@ async function main() {
         scrollTo(0, 0)
         await new Promise(r => setTimeout(r, ${wait}))
       })()`)
-      const { findings, scales, notes: auditNotes } = await evaluate(`(${audit.trim()})(${JSON.stringify({ ...options, width })})`)
+      const { findings, scales, unchecked: missing, notes: auditNotes } = await evaluate(`(${audit.trim()})(${JSON.stringify({ ...options, width })})`)
       notes.push(...auditNotes)
+      for (const key of missing) unchecked.set(key, [...(unchecked.get(key) ?? []), width])
       const finalUrl = await evaluate('location.href')
       if (finalUrl.split('#')[0] !== new URL(url).href.split('#')[0]) notes.push(`redirected to ${finalUrl}`)
       if (page.error) notes.push(`script error on the page: ${page.error}`)
@@ -213,7 +215,12 @@ async function main() {
     }
     rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 })
   }
-  console.log(seen.size ? `\n${seen.size} finding(s). Now look at the screenshots: this cannot judge hierarchy, balance or taste.` : '\nAudit clean. Now look at the screenshots: this cannot judge hierarchy, balance or taste.')
+  if (unchecked.size) {
+    const list = [...unchecked].map(([key, at]) => (at.length < widths.length ? `${key} (at ${at.join(', ')}px)` : key)).join(', ')
+    const keys = [...unchecked.keys()]
+    console.log(`\nNot checked: ${list} values, because no ${keys.map((k) => `--${k}-*`).join(', ')} tokens in px were found. To check them, pass the project's own values: ${keys.map((k) => `--${k} <list>`).join(' ')}`)
+  }
+  console.log(`\n${seen.size ? `${seen.size} finding(s).` : unchecked.size ? 'No findings in what was checked.' : 'Audit clean.'} Now look at the screenshots: this cannot judge hierarchy, balance or taste.`)
   return seen.size ? 1 : 0
 }
 

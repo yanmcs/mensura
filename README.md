@@ -275,7 +275,7 @@ node check.mjs http://localhost:3000 --space 4,8,16,24 --radius 6 --text 14,16,2
 node check.mjs http://localhost:3000 --scheme dark --target 44 --out ./shots
 ```
 
-It exits with 0 when the page is clean, 1 when it finds something and 2 when it could not run, so you can use it in a CI job.
+It exits with 0 when the page is clean, 1 when it finds something and 2 when it could not run, so you can use it in a CI job. If the page has no spacing, radius or text tokens, it says those values were not checked and still runs everything else.
 
 It saves screenshots at 375, 768 and 1280px and reports:
 
@@ -283,11 +283,12 @@ It saves screenshots at 375, 768 and 1280px and reports:
 - spacing, radius and font sizes that are not in your tokens
 - text that is cut off or has low contrast
 - small click targets, and controls in a row with different heights
-- edges that are 1 to 3px out of line
+- edges that are 1 to 3px out of line, and a page title that does not line up with the content below it
+- text under 10px, including chart text that shrinks with its SVG
 - blank pages, script errors and redirects, so you don't review the wrong thing
-- lower-level headings that are larger than higher ones
+- lower-level headings that are larger than higher ones, and several figures that are all larger than the page title
 
-It does not look inside shadow DOM, and it can miss columns that drift between rows or text cramped against a coloured block. It also cannot tell whether the right thing stands out, which is why the skill makes the agent look at the screenshots too.
+It does not look inside shadow DOM. It takes the page title from the `h1`, so it skips the title checks without one, and it leaves a gap wider than an eighth of the screen to your eye, because that is often a deliberate narrow column. It can miss columns that drift between rows or text cramped against a coloured block. It also cannot tell whether the right thing stands out, which is why the skill makes the agent look at the screenshots too.
 
 </details>
 

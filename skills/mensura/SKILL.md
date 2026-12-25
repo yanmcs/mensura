@@ -101,7 +101,7 @@ Code that reads well can still render badly, so never skip this step because the
 node <this skill's folder>/scripts/check.mjs <url or .html file>
 ```
 
-Run it from the project. It saves screenshots of the whole page at 375, 768 and 1280px, and lists overflow, off-scale values, cut-off text, low text contrast, small targets, uneven control heights, near-miss alignment and inverted heading sizes. It reads the allowed values from `--space-*`, `--radius-*` and `--text-*` on the page. If the project names its tokens differently, or uses Tailwind (which puts only the theme values in use on the page), pass the values: `--space 4,8,16 --radius 4,8 --text 14,16,24`.
+Run it from the project. It saves screenshots of the whole page at 375, 768 and 1280px, and lists overflow, off-scale values, cut-off text, low text contrast, small targets, uneven control heights, near-miss alignment, a page title out of line with its content, text under 10px (also inside charts), inverted heading sizes and figures that outsize the page title. It reads the allowed values from `--space-*`, `--radius-*` and `--text-*` on the page. If it ends with "Not checked", those values were skipped: the project names its tokens differently, or uses Tailwind (which puts only the theme values in use on the page), or has none. Pass the values: `--space 4,8,16 --radius 4,8 --text 14,16,24`.
 
 Defaults to adjust: `--target` is 24, the WCAG AA minimum, so pass the chosen system's own minimum when checking touch layouts. And add the project's breakpoints to `--widths`, because layouts are tightest just after a column is added. If there is a dark theme, run again with `--scheme dark`. Once the flags are right, record them in `DESIGN.md`, without your local path.
 
