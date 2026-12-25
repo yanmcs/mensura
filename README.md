@@ -11,7 +11,7 @@
 
 <sub>A real page: Claude Haiku built it from a one-sentence request, then Claude fixed it with Mensura and one more. [Files](examples/ai-clinic)</sub>
 
-Mensura is a skill for Claude Code, Codex and Google Antigravity. It measures your real page in a browser, compares it with published design guidelines, and fixes what is off: what should stand out, what belongs together, what lines up, and what breaks on a phone. **Your colours, fonts, images and wording stay yours.** It checks the finished page, so it works with React, Vue, Svelte, Tailwind or plain HTML.
+Mensura is a skill for Claude Code, Codex and Google Antigravity. It measures your real page in a browser, compares it with published design guidelines, and fixes what is off: what should stand out, what belongs together, what lines up, and what breaks on a phone. **Your colours, fonts, images and wording stay yours**, except text too pale to read. It checks the finished page, so it works with React, Vue, Svelte, Tailwind or plain HTML.
 
 <p align="center">The rules come from guidelines published by</p>
 
@@ -29,7 +29,18 @@ Mensura is a skill for Claude Code, Codex and Google Antigravity. It measures yo
 **The easy way: paste this to your agent**
 
 ```text
-Install the Mensura skill from https://github.com/yanmcs/mensura so you can use it in all my projects. Copy the whole folder skills/mensura from that repo into your own personal skills folder (Claude Code: ~/.claude/skills, Codex: ~/.agents/skills, Antigravity: ~/.gemini/config/skills). If a mensura folder is already there, ask me before replacing it. Change nothing else. Then tell me where you put it and whether I need to start a new session.
+Install the Mensura skill from https://github.com/yanmcs/mensura
+so you can use it in all my projects.
+
+Copy the whole folder skills/mensura from that repo into your own
+personal skills folder:
+- Claude Code: ~/.claude/skills
+- Codex: ~/.agents/skills
+- Antigravity: ~/.gemini/config/skills
+
+If a mensura folder is already there, ask me before replacing it.
+Change nothing else. Then tell me where you put it and whether I
+need to start a new session.
 ```
 
 **Claude Code**, as a plugin:
