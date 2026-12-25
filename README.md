@@ -98,7 +98,7 @@ The section title was larger than the page title, so the page seemed to start ha
 
 ![Spacing. Before: gaps of 2, 27, 11 and 11px. After: 16px inside sections and 32px between them](docs/media/spacing.png)
 
-Blue marks the gap between sections. The other gaps are inside one.
+Blue marks the gap between sections; the others are inside one. Before, the gaps inside a section jumped from 2 to 11px, so the title stuck to its cards.
 
 ![Alignment. Before: sections start at 7, 23, 18 and 31px. After: all start at 40px](docs/media/alignment.png)
 
@@ -124,7 +124,7 @@ The [`examples/`](examples) folder has both versions of each page and the `DESIG
 
 ## Sample answers
 
-Shortened from real runs.
+Shortened from real runs, with one source link corrected.
 
 **An audit.** `Audit index.html against design guidelines. Don't change anything. Keep the report short enough to paste into a ticket.`
 
@@ -146,7 +146,7 @@ Shortened from real runs.
 >
 > | System | Minimum target |
 > | --- | --- |
-> | [Material 3](https://m3.material.io/foundations/layout/grids-spacing) | 48 x 48dp for touch |
+> | [Material 3](https://m3.material.io/foundations/designing/structure) | 48 x 48dp for touch |
 > | [Apple HIG](https://developer.apple.com/design/human-interface-guidelines/buttons) | 44 x 44pt tap area |
 > | [Carbon](https://www.carbondesignsystem.com/building-blocks/foundations/icons/guidelines) | 44px, for interactive icons only |
 

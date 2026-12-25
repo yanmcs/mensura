@@ -121,7 +121,7 @@ Nested corners: inner radius = outer radius minus padding (48 with 14 padding gi
 
 | Item | Value (px) |
 |---|---|
-| Minimum target | 48 x 48 touch; 44 x 44 for pointer; about 8 between targets |
+| Minimum target | 48 x 48 touch; 44 x 44 for pointer; about 8 between targets ([source](https://m3.material.io/foundations/designing/structure)) |
 | Icon buttons | same heights as buttons; icon 20 / 24 / 24 / 32 / 40 |
 | Search bar; text field | 56; field is a min height, side padding 16 (docs give 12 for baseline fields), icon 24 |
 | Chip | height 32, icon 18, gap between chips 8; radius 8 baseline, 12 expressive |
@@ -188,9 +188,9 @@ Suggested defaults are ours, not Google's.
 Component numbers come from the token tables behind the specs pages (site data version 2026-12-17).
 - https://m3.material.io/foundations/layout/canonical-examples/overview (and /feed, /list-detail, /supporting-pane): canonical layouts
 - https://m3.material.io/foundations/layout/breakpoints (and /compact, /medium, /expanded, /large-extra-large): widths, margins, panes, navigation
-- https://m3.material.io/foundations/layout/grids-spacing (and /grids, /spacing, /density): columns, alignment lines, grouping, 48px target
+- https://m3.material.io/foundations/layout/grids-spacing (and /grids, /spacing, /density): columns, alignment lines, grouping
 - https://m3.material.io/foundations/layout/scaffold/panes and https://m3.material.io/foundations/layout/layout-overview: pane types and rename
-- https://m3.material.io/foundations/desktop/layout (and /components) and https://m3.material.io/foundations/designing/structure: width capping, no stretching; pointer target
+- https://m3.material.io/foundations/desktop/layout (and /components) and https://m3.material.io/foundations/designing/structure: width capping, no stretching; touch and pointer targets (structure page)
 - https://m3.material.io/styles/spacing/tokens, https://m3.material.io/styles/shape/corner-radius-scale, https://m3.material.io/styles/typography/type-scale-tokens: scales
 - https://m3.material.io/components/buttons/specs; same path for icon-buttons, text-fields, cards, chips, lists, menus, tabs, search, dialogs, side-sheets, app-bars, navigation-bar, navigation-rail, floating-action-button: sizes
 - https://m3.material.io/develop/web: maintenance status; https://github.com/material-components/material-web/tree/main/tokens: type, shape, size cross-check
