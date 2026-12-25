@@ -1,16 +1,18 @@
 # Mensura
 
-**UI guidelines from Apple, Google, Microsoft, IBM, Atlassian and Ant, measured on your real page.**
+**Fixes the hierarchy and layout mistakes AI makes in your UI, using published guidelines from Apple, Google, Microsoft, IBM, Atlassian and Ant.**
 
-Mensura (Latin for "measurement") is a skill that makes coding agents follow published rules for hierarchy, spacing, alignment, type sizes, control sizes, contrast and phone layout. The agent picks one system that fits your project, writes the rules into your repo, then **measures the rendered page** against them.
+AI can build a working page in minutes, and you can still tell something is off. Everything has the same weight. A section title is bigger than the page title. Gaps look random, and the phone layout falls apart.
 
-It works on structure, not style. It won't restyle your pages: colours, fonts, images and wording stay as they are, except text too pale to read.
+Mensura (Latin for "measurement") is a skill for coding agents. It picks one design system that fits your project, writes the rules into your repo, then **measures the real page** and fixes what breaks them.
+
+It works on structure, not style: your colours, fonts, images and wording stay as they are, except text too pale to read.
 
 [![Hierarchy, spacing, alignment and contrast measured on two pages, before and after](docs/media/guidelines.gif)](https://cdn.jsdelivr.net/gh/yanmcs/mensura@c1a9f688dcff382d690326999617ed99ab3db6c6/docs/media/guidelines.mp4)
 
 <sub>Measured on two sample pages, before and after one request each. [Watch as video](https://cdn.jsdelivr.net/gh/yanmcs/mensura@c1a9f688dcff382d690326999617ed99ab3db6c6/docs/media/guidelines.mp4)</sub>
 
-[Install](#install) · [What it can do](#what-it-can-do) · [What you can ask](#what-you-can-ask) · [The guidelines, measured](#the-guidelines-measured) · [Sample answers](#sample-answers) · [How it works](#how-it-works) · [Page checker](#the-page-checker) · [Sources](#where-the-numbers-come-from)
+[Install](#install) · [AI mistakes it fixes](#ai-mistakes-it-fixes) · [What it can do](#what-it-can-do) · [What you can ask](#what-you-can-ask) · [The guidelines, measured](#the-guidelines-measured) · [Sample answers](#sample-answers) · [How it works](#how-it-works) · [Page checker](#the-page-checker) · [Sources](#where-the-numbers-come-from)
 
 ## Install
 
@@ -28,18 +30,39 @@ The [`skills`](https://github.com/vercel-labs/skills) installer asks which agent
 
 Other agents that support the [Agent Skills](https://agentskills.io) format usually read one of these folders too; check their docs. Muse Code [reportedly](https://www.withone.ai/blog/muse-code-skills-not-mcp/md) reads `~/.claude/skills/` and `~/.agents/skills/`, but we found no official page that confirms it. So far the skill has only been tested with Claude.
 
+## AI mistakes it fixes
+
+These happen in hand-written pages too, but they are easy to get when an agent chooses each size and gap one element at a time.
+
+**Hierarchy**
+
+| Mistake | What Mensura does |
+| --- | --- |
+| Everything has the same weight, so nothing leads | Decides what you should see first, second and third, and makes only one thing first |
+| A section title is bigger than the page title | Puts text sizes back in heading order |
+| Several main buttons compete | Keeps one main action and quiets the rest |
+| Labels are as loud as the numbers they describe | Makes the value lead and the label support it |
+| Five text sizes that all look alike | Cuts them to a few clearly different steps |
+
+**Layout and consistency**
+
+| Mistake | What Mensura does |
+| --- | --- |
+| The same gap everywhere, or a random one each time | Uses smaller gaps inside a group than between groups |
+| Sections start at slightly different left edges | Lines them up on one shared edge |
+| Buttons and fields in one row have different heights | Gives them one height |
+| The phone version is a squeezed desktop page | Decides what stacks, scrolls or moves into a menu |
+| Small pale grey text | Measures the contrast and darkens what fails |
+| New one-off values with every prompt | Writes the rules in `DESIGN.md`, so the next page matches |
+
 ## What it can do
 
 | Capability | What the agent does |
 | --- | --- |
-| **Hierarchy** | Makes one thing lead, and keeps text sizes in heading order |
-| **Spacing and grouping** | Keeps less space inside a group than between groups, using one spacing scale |
-| **Grid and alignment** | Gives the header, content and footer the same edges |
-| **Type sizes** | Cuts many near-identical sizes down to a few clear steps |
-| **Control sizes** | Matches heights, and makes targets large enough to tap |
-| **Phone and tablet layout** | Decides what stacks, scrolls or moves into a menu at each width |
-| **Readable text** | Measures contrast and moves failing text to the nearest shade that passes |
-| **Consistency** | Replaces one-off values with shared tokens |
+| **Fix a page** | Corrects the hierarchy, spacing, alignment, sizes and contrast without restyling it |
+| **Build a page** | Settles what leads, what belongs together and how it works on a phone before writing code |
+| **Rework for phones and tablets** | Rearranges the layout at each width, with targets large enough to tap |
+| **Clean up one-off values** | Replaces them with a short list of shared tokens |
 | **Written rules** | Creates a `DESIGN.md` that people and other agents can follow |
 | **Audits** | Lists problems with the measured value, the rule, its source and the fix, without touching your files |
 | **Guideline questions** | Answers what each system recommends, with links, and says when a system publishes nothing |
@@ -53,12 +76,14 @@ Ask in your own words. The skill should start by itself.
 **Check a page without changing it**
 
 - `Audit the checkout page against UI guidelines. Don't change anything.`
+- `An AI built this page. What did it get wrong in the hierarchy and layout?`
 - `Which buttons are too small to tap on a phone?`
 - `Is all the text on the pricing page readable enough?`
 
 **Fix one thing**
 
 - `Everything on this page has the same weight. Fix the hierarchy.`
+- `This dashboard has too many main buttons and nothing stands out. Fix it.`
 - `Fix the spacing on the settings page so I can see what belongs together.`
 - `The filters, search box and buttons are all different heights. Make them match.`
 - `This table runs off the screen on my phone. Fix the layout and keep the style.`

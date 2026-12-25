@@ -1,6 +1,6 @@
 ---
 name: mensura
-description: Apply and check UI layout guidelines from Apple HIG, Google Material 3, Microsoft Fluent 2, IBM Carbon, Atlassian and Ant Design, covering visual hierarchy, spacing, grid, alignment, type scale, control sizes, touch targets, breakpoints and consistency. Use whenever you build, change, audit or review web UI, set up design tokens or DESIGN.md, or answer what a design system recommends, and whenever the user says a UI is cramped, misaligned, inconsistent, hard to scan or broken on mobile. Measures the rendered page at phone, tablet and desktop widths. Not for visual style (picking colours, fonts, illustration or branding), backend work or native mobile code.
+description: Fix hierarchy and layout mistakes in web UI, especially AI-generated pages where everything has the same weight, titles are out of order, gaps are random or the phone layout breaks. Applies and checks published guidelines from Apple HIG, Google Material 3, Microsoft Fluent 2, IBM Carbon, Atlassian and Ant Design, covering visual hierarchy, spacing, grid, alignment, type scale, control sizes, touch targets, breakpoints and consistency. Use whenever you build, change, audit or review web UI, set up design tokens or DESIGN.md, or answer what a design system recommends, and whenever the user says a UI is cramped, flat, misaligned, inconsistent, hard to scan, looks AI-made or is broken on mobile. Measures the rendered page at phone, tablet and desktop widths. Not for visual style (picking colours, fonts, illustration or branding), backend work or native mobile code.
 license: MIT
 compatibility: The page checker needs Node 22+ and a Chromium browser. Without them, use any browser tool you have.
 ---
@@ -74,6 +74,16 @@ Settle these before writing markup, because they are expensive to fix later:
 - **Equal things look equal.** Controls in a row share a height. Cards in a row share padding, radius and a baseline for their actions.
 - **Phone layout is a decision, not a shrink.** Decide what stacks, what scrolls inside its own container, and what moves into a menu.
 
+Mistakes that are common in generated UI, including your own first draft. Look for them before and after you build:
+
+- Everything has the same weight: equal cards for things that are not equally important, or bold used everywhere.
+- Several filled buttons compete. Keep one main action per view or group, and make the rest secondary.
+- To make something lead, everything else was left loud. Quiet the competitors before enlarging the leader.
+- Labels are as loud as their values. In a stat, the number leads and the label supports it.
+- A section title outranks the page title, or neighbouring text sizes differ by only a pixel or two.
+- The same gap is used inside and between groups, or a heading sits as close to the block above as to its own content.
+- Each new page brings new one-off sizes, gaps and radii.
+
 Then write it:
 
 - Every margin, padding, gap, radius, font size and control height comes from a token. If nothing fits, the layout is usually wrong. If a new value really is needed, add it to the tokens and `DESIGN.md` first.
@@ -99,7 +109,7 @@ For a page or state that needs a login or a click (menus, dialogs, empty results
 
 Then **open every screenshot** (long pages are cut into numbered slices, and a fixed bottom bar shows up partway down the first one) and answer these. The script cannot.
 
-1. Squint. Is the most important thing the most noticeable?
+1. Squint. Is the most important thing the most noticeable, and is there only one? Can you say what comes second and third?
 2. Can you tell the groups apart from spacing alone?
 3. Do the left edges line up from header to footer? Do controls in a row share a height and a centre line?
 4. Is anything cramped against a border or the edge of a coloured block, or stranded in a large empty area?
