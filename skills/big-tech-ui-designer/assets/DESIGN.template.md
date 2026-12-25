@@ -4,7 +4,7 @@
 
 **System:** <name and link>, chosen because <one sentence about this product and its users>.
 **Gaps filled from:** <second system, and only for what, or "none">.
-**Brand:** <colours, typeface and tone that belong to this project, not to the system>.
+**Style:** colours, typeface and imagery are not decided here. They live in <path>.
 **Tokens live in:** `<path>`. That file is the source of truth for values. This file explains how to use them.
 
 ## Spacing

@@ -133,7 +133,7 @@ Three different things; do not mix them.
 - Tags: 18, 24 (default) or 32px high. Header bar and its icon buttons: 48px. Modal close button: 48 x 48px.
 - Tile: min 64px high, 128px wide, 16px padding. Popover: max 352px wide, 16px padding. Button: max 320px wide in code.
 - Icons: 16px with 14px text, 20px with 16px text. Checkbox: 16px on its own; checkbox and radio in tables: 20px.
-- **Minimum target:** interactive icons need 44px or more; pad smaller icons. Carbon still ships 24, 32 and 40px controls, so for touch layouts use lg, 48px (ours).
+- **Minimum target:** interactive icons need 44px or more; pad smaller icons. Carbon still ships 24, 32 and 40px controls, so for touch layouts use lg, 48px, which clears that minimum (ours).
 
 ## Web tokens
 ```css
@@ -177,7 +177,7 @@ Three different things; do not mix them.
 - Radius guidance as a foundation page. Suggested default: the current per-component values above.
 - A use for each spacing token. Suggested page-section gap (ours): 64px, or 80px on editorial pages, both from the 2x Grid sizing scale, which the docs prescribe for space between sections.
 - Maximum line length. Suggested default (ours): `max-width: 65ch` for body text. Carbon only says modal text takes 80% of the modal width.
-- A minimum target size for non-icon controls. Suggested default (ours): apply 44px to all touch targets.
+- A minimum target size for non-icon controls. Suggested default (ours): treat 44px as the floor for every touch target, which the lg size (48px) meets.
 - Values for `$fluid-spacing-01` to `-04` (package: 0, 2vw, 5vw, 10vw) and scale sizes above 92px (package: up to 156px).
 
 ## Sources

@@ -1,14 +1,16 @@
 # Big Tech UI Designer
 
-A skill for coding agents that stops you from having to say "this is too cramped", "that isn't aligned" and "it breaks on my phone".
+A skill that makes coding agents follow published UI guidelines: hierarchy, spacing, alignment, type sizes, control sizes, contrast and phone layout.
 
-Apple, Google, Microsoft, IBM, Atlassian and Ant have published their layout rules for years. This skill turns them into something an agent can follow: it picks one system that fits your project, writes the rules into your repo, then **looks at the rendered page** and fixes what is off.
+The rules come from Apple, Google, Microsoft, IBM, Atlassian and Ant. The agent picks one system that fits your project, writes the rules into your repo, then **measures the rendered page** against them.
 
-[![Three pages wiping from before to after, each on a desktop and a phone screen](docs/media/before-after.gif)](https://cdn.jsdelivr.net/gh/yanmcs/big-tech-ui-designer@main/docs/media/before-after.mp4)
+It works on structure, not style. It won't restyle your pages: colours, fonts, images and wording stay as they are, except text too pale to read.
 
-<sub>Real output from one request per page. [Watch as video](https://cdn.jsdelivr.net/gh/yanmcs/big-tech-ui-designer@main/docs/media/before-after.mp4)</sub>
+[![Hierarchy, spacing, alignment and contrast measured on two pages, before and after](docs/media/guidelines.gif)](https://cdn.jsdelivr.net/gh/yanmcs/big-tech-ui-designer@main/docs/media/guidelines.mp4)
 
-[Install](#install) · [Before and after](#before-and-after) · [Examples](#examples) · [How it works](#what-it-does) · [Page checker](#the-page-checker) · [Sources](#where-the-numbers-come-from)
+<sub>Measured on two sample pages, before and after one request each. [Watch as video](https://cdn.jsdelivr.net/gh/yanmcs/big-tech-ui-designer@main/docs/media/guidelines.mp4)</sub>
+
+[Install](#install) · [What it can do](#what-it-can-do) · [What you can ask](#what-you-can-ask) · [The guidelines, measured](#the-guidelines-measured) · [Sample answers](#sample-answers) · [How it works](#how-it-works) · [Page checker](#the-page-checker) · [Sources](#where-the-numbers-come-from)
 
 ## Install
 
@@ -26,76 +28,131 @@ The [`skills`](https://github.com/vercel-labs/skills) installer asks which agent
 
 Other agents that support the [Agent Skills](https://agentskills.io) format usually read one of these folders too; check their docs. Muse Code [reportedly](https://www.withone.ai/blog/muse-code-skills-not-mcp/md) reads `~/.claude/skills/` and `~/.agents/skills/`, but we found no official page that confirms it. So far the skill has only been tested with Claude.
 
-## Before and after
+## What it can do
 
-We wrote three pages with typical layout problems and gave each one to Claude with this skill and a single request. Nobody touched the results. The [`examples/`](examples) folder has the files, so you can open both versions and read the `DESIGN.md` each run wrote.
-
-### Admin page
-
-> The team members page in our admin looks amateur. Everything is cramped, the controls are all different heights, and it falls apart on my phone. Please fix the design. Keep the same content and the purple.
-
-| Before | After |
+| Capability | What the agent does |
 | --- | --- |
-| <img src="docs/media/team-before-desktop.png" alt="Cramped team members table with mismatched controls, desktop"> | <img src="docs/media/team-after-desktop.png" alt="Team members page with even spacing and matching controls, desktop"> |
-| <img src="docs/media/team-before-phone.png" width="260" alt="Cramped team members table with mismatched controls, phone"> | <img src="docs/media/team-after-phone.png" width="260" alt="Team members page with even spacing and matching controls, phone"> |
+| **Hierarchy** | Makes one thing lead, and keeps text sizes in heading order |
+| **Spacing and grouping** | Keeps less space inside a group than between groups, using one spacing scale |
+| **Grid and alignment** | Gives the header, content and footer the same edges |
+| **Type sizes** | Cuts many near-identical sizes down to a few clear steps |
+| **Control sizes** | Matches heights, and makes targets large enough to tap |
+| **Phone and tablet layout** | Decides what stacks, scrolls or moves into a menu at each width |
+| **Readable text** | Measures contrast and moves failing text to the nearest shade that passes |
+| **Consistency** | Replaces one-off values with shared tokens |
+| **Written rules** | Creates a `DESIGN.md` that people and other agents can follow |
+| **Audits** | Lists problems with the measured value, the rule, its source and the fix, without touching your files |
+| **Guideline questions** | Answers what each system recommends, with links, and says when a system publishes nothing |
 
-It chose **Ant Design**, because this is a table with filters. Controls now share one height, the pale text is readable, and on phones each person gets a card instead of a table that runs off the screen. [Files](examples/team)
+It does not choose colours, fonts, logos or illustrations, and it does not write native iOS or Android code.
 
-### Landing page
+## What you can ask
 
-> This landing page looks unfinished: nothing lines up, the spacing is random, and it is broken on phones. Make it look professional. Keep the text and the warm bakery colours.
+Ask in your own words. The skill should start by itself.
 
-| Before | After |
-| --- | --- |
-| <img src="docs/media/landing-before-desktop.png" alt="Landing page with uneven edges and random spacing, desktop"> | <img src="docs/media/landing-after-desktop.png" alt="Landing page with a clear heading and aligned sections, desktop"> |
-| <img src="docs/media/landing-before-phone.png" width="260" alt="Landing page with uneven edges and random spacing, phone"> | <img src="docs/media/landing-after-phone.png" width="260" alt="Landing page with a clear heading and aligned sections, phone"> |
+**Check a page without changing it**
 
-It chose **Material 3** for spacing and sizes, and kept the bakery look. The heading now leads, everything shares the same edges, and the steps and plans stack on phones. [Files](examples/landing)
+- `Audit the checkout page against UI guidelines. Don't change anything.`
+- `Which buttons are too small to tap on a phone?`
+- `Is all the text on the pricing page readable enough?`
 
-### A project that already has its own style
+**Fix one thing**
 
-> the orders page (orders.html) looks bad, everything is cramped and nothing lines up, and its broken on my phone. can you fix it
+- `Everything on this page has the same weight. Fix the hierarchy.`
+- `Fix the spacing on the settings page so I can see what belongs together.`
+- `The filters, search box and buttons are all different heights. Make them match.`
+- `This table runs off the screen on my phone. Fix the layout and keep the style.`
 
-| Before | After |
-| --- | --- |
-| <img src="docs/media/orders-before-desktop.png" alt="Cramped orders page with tiny pale text, desktop"> | <img src="docs/media/orders-after-desktop.png" alt="Orders page with clear cards and larger buttons, desktop"> |
-| <img src="docs/media/orders-before-phone.png" width="260" alt="Cramped orders page with tiny pale text, phone"> | <img src="docs/media/orders-after-phone.png" width="260" alt="Orders page with clear cards and larger buttons, phone"> |
+**Set up rules for a project**
 
-This project already had its own colours, font and spacing values, so the skill used those and brought in **no outside system**. [Files](examples/orders)
+- `Which design system fits this project? Set it up and write DESIGN.md.`
+- `Use Fluent 2 spacing and type sizes here, but keep our colours and font.`
+- `Move every page to the tokens in DESIGN.md, then check them all.`
 
-### Built from scratch
+**Build with the rules**
 
-| "make me a dashboard page for my saas, its an uptime monitoring tool" | "I need a personal website, one page. I am a ceramicist in Porto" |
-| --- | --- |
-| <img src="docs/media/new-dashboard.png" alt="Uptime dashboard with a red outage banner, service list and response time chart"> | <img src="docs/media/new-portfolio.png" alt="Ceramicist's site with a large name on cobalt blue and line drawings of pots"> |
-| Carbon spacing and type | Material 3 spacing, with its own large heading |
+- `Add a billing page that follows DESIGN.md.`
+- `Build the orders table with Carbon's row heights and spacing.`
 
-Prompts shortened. Names and data are invented. Results vary from run to run, and a strong model often does well without help: in small blind comparisons, pages made with the skill won by slight margins, and one needed a second round.
+**Ask about the guidelines**
 
-## Examples
-
-Ask for UI work as you normally would. The skill should start by itself:
-
-| You want to | Say |
-| --- | --- |
-| Fix a page | `The settings page looks cramped and breaks on my phone. Fix it.` |
-| Build something new | `Build a dashboard for my uptime monitoring service.` |
-| Get an opinion only | `Review the design of the checkout page. Don't change anything.` |
-| Choose the system yourself | `Use Fluent 2 for this project and set up DESIGN.md.` |
-| Set the rules before building | `Set up design rules and tokens for this project.` |
-| Clean up a whole project | `Move every page to the tokens in DESIGN.md, then check them all.` |
+- `What do Material, Apple and Carbon say about touch targets?`
+- `How does Atlassian's grid change between phone and desktop?`
+- `Does Apple publish a spacing scale?`
 
 If it doesn't start, name it. Codex CLI chooses skills by name only by default, so naming it helps there:
 
 | Agent | Type |
 | --- | --- |
-| Claude Code | `/big-tech-ui-designer fix the settings page` |
-| Codex | `$big-tech-ui-designer fix the settings page` |
-| Antigravity | `/big-tech-ui-designer fix the settings page` |
+| Claude Code | `/big-tech-ui-designer audit the checkout page` |
+| Codex | `$big-tech-ui-designer audit the checkout page` |
+| Antigravity | `/big-tech-ui-designer audit the checkout page` |
 
-After the first run your project has a `DESIGN.md` with the rules and a short note in `AGENTS.md` or `CLAUDE.md`. Commit both, so your teammates and their agents follow the same rules.
+## The guidelines, measured
 
-## What it does
+We wrote two sample pages with typical layout problems and gave each one to Claude with this skill and a single request, such as `Fix the hierarchy, spacing and alignment on this landing page, and make it work on phones.` The numbers were read from the pages in a browser. Most of these pictures are greyed out so the measurements stand out.
+
+![Hierarchy. Before: page title 18px, section title 21px, body text 13px. After: 24, 16 and 14px](docs/media/hierarchy.png)
+
+The section title was larger than the page title, so the page seemed to start halfway down.
+
+![Spacing. Before: gaps of 2, 27, 11 and 11px. After: 16px inside sections and 32px between them](docs/media/spacing.png)
+
+Blue marks the gap between sections. The other gaps are inside one.
+
+![Alignment. Before: sections start at 7, 23, 18 and 31px. After: all start at 40px](docs/media/alignment.png)
+
+![Control sizes. Before: heights of 25, 26, 33 and 17px. After: all 32px](docs/media/controls.png)
+
+These are the desktop sizes. On phones and tablets the same controls are 44px high.
+
+![Readable text. Before: contrast of 2.1:1, 2.0:1 and 1.6:1. After: 4.6:1, 4.9:1 and 4.6:1](docs/media/contrast.png)
+
+![Phone layout. Before: 765px of the page is off the screen. After: everything fits, and each person is a stacked block](docs/media/phone.png)
+
+![Consistency. Before: 11 spacing values, 9 text sizes, 4 corner radii and 4 control heights. After: 5, 4, 3 and 1](docs/media/consistency.png)
+
+Alignment shows the landing page. The others show the team page.
+
+The [`examples/`](examples) folder has both versions of each page and the `DESIGN.md` each run wrote:
+
+| Page | System used | Why |
+| --- | --- | --- |
+| [Team members](examples/team) | Ant Design | An admin table with filters |
+| [Landing page](examples/landing) | Material 3 | A consumer page people often open on a phone |
+| [Orders](examples/orders) | None added | The project already had its own spacing values, so the skill kept them. Made with an earlier version of the skill |
+
+## Sample answers
+
+Shortened from real runs.
+
+**An audit.** `Audit index.html against design guidelines. Don't change anything. Keep the report short enough to paste into a ticket.`
+
+> **High: broken or unreadable**
+> - **Table runs off the screen.** `table` is fixed at 940px, so the page is 1140px wide on both phone and tablet. *Judgement.* Fix: `width: 100%`, and scroll the table inside its own container on small screens.
+> - **Text is too faint.** WCAG asks for 4.5:1. Status tags: 1.6:1. Emails: 2.0:1.
+>
+> **Medium: hard to use or scan**
+> - **Headings are reversed.** The page title (h1) is 18px, but "Everyone in Tidewater" (h2) is 21px. Fix: for example, h1 24px and h2 20px, both Ant sizes.
+>
+> **Low: alignment and consistency**
+> - **Toolbar heights differ.** Search is 25px, the role filter 26px and Invite 33px. Fix: make all three 32px (Ant default) with 8px gaps.
+
+"Judgement" marks advice that no published rule covers.
+
+**A question.** `What are the minimum touch target sizes in Material, Apple HIG and Carbon, and which should I use for a web admin that people also open on phones?`
+
+> Use 44 x 44px for anything tappable on touch screens. With a mouse, controls can stay at 32-40px, but never go below 24 x 24px.
+>
+> | System | Minimum target |
+> | --- | --- |
+> | [Material 3](https://m3.material.io/foundations/layout/grids-spacing) | 48 x 48dp for touch |
+> | [Apple HIG](https://developer.apple.com/design/human-interface-guidelines/buttons) | 44 x 44pt tap area |
+> | [Carbon](https://www.carbondesignsystem.com/building-blocks/foundations/icons/guidelines) | 44px, for interactive icons only |
+
+Results vary from run to run, and a strong model already knows many of these rules. What the skill adds is one system per project, written down, and a check of the real page.
+
+## How it works
 
 1. **Reads your project.** If you already have a design system or tokens, it keeps them.
 2. **Otherwise picks one system**, with a second one only to fill gaps:
@@ -108,10 +165,8 @@ After the first run your project has a `DESIGN.md` with the rules and a short no
    | Productivity or document tool | Fluent 2 | Atlassian |
    | Team collaboration, planning | Atlassian | Fluent 2 |
 
-3. **Writes it down** in `DESIGN.md` and your token file, and adds a short note to `AGENTS.md` or `CLAUDE.md` so later sessions follow the same rules.
-4. **Builds, renders, looks, fixes**, at phone, tablet and desktop widths.
-
-It borrows structure, not branding. Your colours, typeface and personality stay yours.
+3. **Writes it down** in `DESIGN.md` and your token file, and adds a short note to `AGENTS.md` or `CLAUDE.md` so later sessions follow the same rules. Commit them, so your teammates and their agents do too.
+4. **Builds, renders, measures and fixes**, at phone, tablet and desktop widths.
 
 ## The page checker
 
@@ -123,7 +178,7 @@ node skills/big-tech-ui-designer/scripts/check.mjs http://localhost:3000
 
 [![The checker lists 20 findings on the old orders page, then none on the fixed one](docs/media/checker.gif)](https://cdn.jsdelivr.net/gh/yanmcs/big-tech-ui-designer@main/docs/media/checker.mp4)
 
-<sub>Its real output on the orders page above, at phone width: 20 findings before, none after. [Watch as video](https://cdn.jsdelivr.net/gh/yanmcs/big-tech-ui-designer@main/docs/media/checker.mp4)</sub>
+<sub>Its real output on the [orders page](examples/orders), at phone width: 20 findings before, none after. [Watch as video](https://cdn.jsdelivr.net/gh/yanmcs/big-tech-ui-designer@main/docs/media/checker.mp4)</sub>
 
 More ways to run it:
 
@@ -150,7 +205,7 @@ It saves screenshots at 375, 768 and 1280px and reports:
 - blank pages, script errors and redirects, so you don't review the wrong thing
 - lower-level headings that are larger than higher ones
 
-It does not look inside shadow DOM, and it can miss columns that drift between rows or text cramped against a coloured block. It also cannot judge taste, which is why the skill also makes the agent look at the screenshots.
+It does not look inside shadow DOM, and it can miss columns that drift between rows or text cramped against a coloured block. It also cannot tell whether the right thing stands out, which is why the skill makes the agent look at the screenshots too.
 
 ## Where the numbers come from
 

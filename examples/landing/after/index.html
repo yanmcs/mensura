@@ -5,128 +5,87 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Loaf</title>
 <style>
-/* Design tokens. How to use them: DESIGN.md */
 :root{
-  --space-50:4px; --space-100:8px; --space-200:16px; --space-300:24px; --space-400:32px; --space-600:48px;
-  --space-page-margin:16px;
-  --space-section:48px;
-  --radius-lg:16px; --radius-xl:28px; --radius-full:9999px;
-  --text-hero:clamp(2.25rem,1.5rem + 3.2vw,3.5rem);
-  --text-headline-lg:2rem; --text-headline-md:1.75rem; --text-headline-sm:1.5rem; --text-title-lg:1.375rem; --text-body-lg:1rem; --text-body-md:.875rem;
-  --control-md:56px; --control-target-min:48px;
-  --container-page:1200px; --container-text:60ch;
-  --font-body:Verdana,Geneva,sans-serif;
-  --font-heading:Georgia,"Times New Roman",serif;
-  --color-page:#fffaf2; --color-band:#f9ecd8; --color-hero:#f3d9b1; --color-card:#fff;
-  --color-crust:#d8a767; --color-line:#e6d3b8;
-  --color-text:#3a2a1c; --color-muted:#6b4f36;
-  --color-accent:#a0522d; --color-accent-dark:#7f3d1e;
+  --space-50:4px;--space-100:8px;--space-200:16px;--space-300:24px;--space-600:48px;--space-800:64px;
+  --radius-md:12px;--radius-lg-inc:20px;--radius-full:9999px;
+  --text-label-lg:.875rem;--leading-label-lg:1.25rem;
+  --text-body-lg:1rem;--leading-body-lg:1.5rem;
+  --text-title-lg:1.375rem;--leading-title-lg:1.75rem;
+  --text-headline-md:1.75rem;--leading-headline-md:2.25rem;
+  --text-hero:2rem;--leading-hero:2.5rem;
+  --page-margin:var(--space-200);--section-gap:var(--space-600);
+  --page-max:1200px;--control:48px;
+  --ink-muted:#6e5c48;
 }
-@media (min-width:600px){:root{--space-page-margin:24px}}
-@media (min-width:840px){:root{--space-section:72px;--text-headline-lg:2.25rem}}
+@media (min-width:600px){:root{--page-margin:var(--space-300);--text-hero:2.25rem;--leading-hero:2.75rem}}
+@media (min-width:840px){:root{--section-gap:var(--space-800)}}
+@media (min-width:1200px){:root{--text-hero:2.8125rem;--leading-hero:3.25rem}}
 
-*{box-sizing:border-box}
-body,h1,h2,h3,p{margin:0}
-body{font:var(--text-body-lg)/1.5 var(--font-body);color:var(--color-text);background:var(--color-page)}
-h1,h2,h3{font-family:var(--font-heading);line-height:1.2;text-wrap:balance}
-h2{font-size:var(--text-headline-lg)}
-h3{font-size:var(--text-title-lg)}
-p{color:var(--color-muted);max-width:var(--container-text);text-wrap:pretty}
-a{color:var(--color-accent-dark);text-underline-offset:.25em}
-a:hover{color:var(--color-text);text-decoration-thickness:2px}
-:focus-visible{outline:3px solid var(--color-accent-dark);outline-offset:2px}
+body{margin:0;font-family:Verdana,sans-serif;font-size:var(--text-body-lg);line-height:var(--leading-body-lg);color:#3a2a1c;background:#fffaf2}
+h1,h2,h3,p{margin:0}
+.wrap{width:min(100% - 2*var(--page-margin),var(--page-max));margin-inline:auto}
+h2{font-size:var(--text-headline-md);line-height:var(--leading-headline-md)}
+h3{font-size:var(--text-title-lg);line-height:var(--leading-title-lg)}
+button{min-height:var(--control);padding:0 var(--space-300);border-radius:var(--radius-full);font-size:var(--text-body-lg);line-height:var(--leading-body-lg);cursor:pointer}
+button:hover{filter:brightness(.92)}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+button:focus-visible{outline-color:#3a2a1c}
 
-.wrap{max-width:calc(var(--container-page) + 2*var(--space-page-margin));margin-inline:auto;padding-inline:var(--space-page-margin)}
-.section{padding-block:var(--space-section)}
-.section>.wrap{display:grid;gap:var(--space-400)}
-.band{background:var(--color-band)}
+.top{display:flex;align-items:center;justify-content:space-between;padding-block:var(--space-100)}
+.top b{font-size:var(--text-title-lg);line-height:var(--leading-title-lg)}
+.top nav{display:flex;margin-right:calc(-1*var(--space-100))} /* link padding hangs outside so the text meets the page edge */
+.top a,.hero a{display:inline-flex;align-items:center;min-height:var(--control);font-size:var(--text-label-lg);line-height:var(--leading-label-lg)}
+.top a{padding-inline:var(--space-100);color:#a0522d}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:var(--control-md);padding:0 var(--space-300);border:2px solid var(--color-accent);border-radius:var(--radius-full);background:transparent;color:var(--color-accent-dark);font:bold var(--text-body-lg)/1.5 var(--font-body);text-decoration:none;cursor:pointer}
-.btn:hover{background:var(--color-band);color:var(--color-accent-dark)}
-.btn-primary{background:var(--color-accent);color:#fff}
-.btn-primary:hover{background:var(--color-accent-dark);border-color:var(--color-accent-dark);color:#fff}
+.hero{background:#f3d9b1;padding-block:var(--space-600)}
+.hero .wrap{display:grid;gap:var(--space-300)}
+.hero h1{font-size:var(--text-hero);line-height:var(--leading-hero)}
+.hero p{color:var(--ink-muted);margin-top:var(--space-200);max-width:45ch}
+.hero .actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-100) var(--space-200);margin-top:var(--space-300)}
+.hero button{border:0;background:#a0522d;color:#fff}
+.hero .pic{min-height:190px;background:#d8a767;border-radius:var(--radius-lg-inc)}
 
-.top .wrap{display:flex;align-items:center;justify-content:space-between;padding-block:var(--space-100)}
-.top b{font:bold var(--text-headline-sm)/1.2 var(--font-heading)}
-.top nav{display:flex;margin-right:calc(-1*var(--space-100))} /* link text, not its padding, meets the page edge */
-.top nav a{display:flex;align-items:center;min-height:var(--control-target-min);padding-inline:var(--space-100);font-size:var(--text-body-md);white-space:nowrap}
+.sections{display:grid;gap:var(--section-gap);padding-block:var(--section-gap)}
+section{display:grid;gap:var(--space-300)}
+.steps,.plans{display:grid;gap:var(--space-200)}
+.steps div,.plans div{padding:var(--space-300);border-radius:var(--radius-md)}
+.steps div{border:1px solid #e6d3b8}
+.steps p{margin-top:var(--space-100)}
+.plans div{background:#fff;display:flex;flex-direction:column}
+.plans .price{font-weight:bold;margin-top:var(--space-50)}
+.plans .about{flex:1;margin:var(--space-200) 0 var(--space-300)}
+.plans button{border:1px solid #767676}
+.foot{font-size:var(--text-label-lg);line-height:var(--leading-label-lg);color:var(--ink-muted);padding-bottom:var(--space-600)}
 
-.hero{background:var(--color-hero);padding-block:var(--space-section)}
-.hero .wrap{display:grid;gap:var(--space-400)}
-.hero-copy{display:grid;gap:var(--space-200)}
-.hero h1{font-size:var(--text-hero);line-height:1.1;letter-spacing:-.01em}
-.actions{display:grid;gap:var(--space-100);margin-top:var(--space-200)}
-.actions a:not(.btn){display:flex;align-items:center;justify-content:center;min-height:var(--control-target-min)}
-.pic{display:block;width:100%;aspect-ratio:16/10;border-radius:var(--radius-xl);background:var(--color-crust)}
-
-.steps,.plans{display:grid;gap:var(--space-300)}
-.steps>div{display:grid;gap:var(--space-100);align-content:start;border-top:2px solid var(--color-crust);padding-top:var(--space-200)}
-
-.plans>div{display:grid;gap:var(--space-200);padding:var(--space-300);background:var(--color-card);border:2px solid var(--color-line);border-radius:var(--radius-lg)}
-.plans>.popular{border-color:var(--color-accent)}
-.plan-head{display:grid;gap:var(--space-50)}
-.price b{font-size:var(--text-headline-md);line-height:1.3;color:var(--color-text)} /* body font: Georgia has old-style figures, harder to read in prices */
-
-.foot{background:var(--color-text);padding-block:var(--space-400)}
-.foot p{font-size:var(--text-body-md);color:var(--color-hero)}
-
-@media (min-width:600px){
-  .actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-200) var(--space-300)}
-  .pic{aspect-ratio:2/1}
-  .steps>div{grid-template-columns:1fr 1fr;gap:var(--space-300)}
-  .plans>div{grid-template-columns:1fr 1fr;align-items:center;column-gap:var(--space-300)}
-  .plans .btn{grid-area:1/2/3/3;justify-self:end;min-width:12rem}
+@media (min-width:600px) and (max-width:839.98px){
+  .plans div{display:grid;grid-template-columns:1fr auto;column-gap:var(--space-300)}
+  .plans .about{margin-bottom:0}
+  .plans button{grid-area:1/2/span 3;align-self:center}
 }
 @media (min-width:840px){
-  .hero .wrap{grid-template-columns:3fr 2fr;gap:var(--space-600);align-items:center}
-  .pic{aspect-ratio:4/3}
-  .steps,.plans{grid-template-columns:repeat(3,1fr)}
-  .steps>div{grid-template-columns:none;gap:var(--space-100)}
-  .plans>div{grid-template-columns:none;grid-template-rows:auto 1fr auto;align-items:start}
-  .plans .btn{grid-area:auto;justify-self:stretch;min-width:0;padding-inline:var(--space-200)}
+  .hero{padding-block:var(--space-800)}
+  .hero .wrap{grid-template-columns:1fr 1fr;gap:var(--space-600)}
+  .steps,.plans{grid-template-columns:repeat(3,1fr);gap:var(--space-300)}
+  .plans button{align-self:flex-start}
 }
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><b>Loaf</b><nav><a href="#how">How it works</a><a href="#plans">Plans</a><a href="#">Log in</a></nav></div></header>
+<header class="top wrap"><b>Loaf</b><nav><a href="#how">How it works</a><a href="#plans">Plans</a><a href="#">Log in</a></nav></header>
 <main>
-<section class="hero"><div class="wrap">
-  <div class="hero-copy">
-    <h1>Fresh sourdough at your door every week</h1>
-    <p>Baked overnight by small bakeries near you. Skip a week or stop whenever you like.</p>
-    <div class="actions"><a class="btn btn-primary" href="#plans">Choose your bread</a><a href="#how">See how it works</a></div>
-  </div>
-  <!-- Placeholder drawing: swap for a real photo of the bread when there is one -->
-  <svg class="pic" viewBox="0 0 480 360" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-    <defs>
-      <path id="cut" d="M0 0C10-14 34-22 58-18C46 0 22 10 0 0Z"/>
-      <g id="cuts"><use href="#cut" transform="translate(6 62) rotate(-18)"/><use href="#cut" transform="translate(6 24) rotate(-18)"/><use href="#cut" transform="translate(6 -14) rotate(-18)"/><use href="#cut" transform="translate(6 -52) rotate(-26) scale(.8)"/></g>
-    </defs>
-    <circle cx="240" cy="190" r="136" fill="#3a2a1c" opacity=".18"/>
-    <circle cx="240" cy="180" r="134" fill="#7f3d1e"/>
-    <circle cx="240" cy="180" r="126" fill="#a0522d"/>
-    <g fill="none" stroke="#f3d9b1" stroke-width="5" opacity=".4"><circle cx="240" cy="180" r="112"/><circle cx="240" cy="180" r="96"/></g>
-    <circle cx="240" cy="180" r="84" fill="#a0522d"/>
-    <g transform="translate(240 180)" fill="#f3d9b1"><use href="#cuts"/><use href="#cuts" transform="scale(-1 1)"/><path d="M0-88C5-40 5 50 0 88C-5 50-5-40 0-88Z"/></g>
-  </svg>
-</div></section>
-<section class="section" id="how"><div class="wrap">
-  <h2>How it works</h2>
-  <div class="steps">
-    <div><h3>1. Pick your loaves</h3><p>Choose from white, seeded, rye or a mix that changes each week.</p></div>
-    <div><h3>2. We bake overnight</h3><p>Your local bakery starts at midnight so the bread is hours old, not days.</p></div>
-    <div><h3>3. Breakfast is sorted</h3><p>Delivered before 7:30 in a paper bag that goes in the recycling.</p></div>
-  </div>
-</div></section>
-<section class="section band" id="plans"><div class="wrap">
-  <h2>Plans</h2>
-  <div class="plans">
-    <div><div class="plan-head"><h3>One loaf</h3><p class="price"><b>£5.50</b> a week</p></div><p>Good for one or two people.</p><button class="btn">Start with one</button></div>
-    <div class="popular"><div class="plan-head"><h3>Two loaves</h3><p class="price"><b>£10</b> a week</p></div><p>Our most popular plan. Feeds a family, or freezes well.</p><button class="btn btn-primary">Start with two</button></div>
-    <div><div class="plan-head"><h3>Bakery box</h3><p class="price"><b>£18</b> a week</p></div><p>Two loaves, four pastries and a surprise from the baker.</p><button class="btn">Start with a box</button></div>
-  </div>
-</div></section>
+<div class="hero"><div class="wrap"><div><h1>Fresh sourdough at your door every week</h1><p>Baked overnight by small bakeries near you. Skip a week or stop whenever you like.</p><div class="actions"><button>Choose your bread</button><a href="#how">See how it works</a></div></div><div class="pic"></div></div></div>
+<div class="sections wrap">
+<section>
+<h2 id="how">How it works</h2>
+<div class="steps"><div><h3>1. Pick your loaves</h3><p>Choose from white, seeded, rye or a mix that changes each week.</p></div><div><h3>2. We bake overnight</h3><p>Your local bakery starts at midnight so the bread is hours old, not days.</p></div><div><h3>3. Breakfast is sorted</h3><p>Delivered before 7:30 in a paper bag that goes in the recycling.</p></div></div>
+</section>
+<section>
+<h2 id="plans">Plans</h2>
+<div class="plans"><div><h3>One loaf</h3><p class="price">£5.50 a week</p><p class="about">Good for one or two people.</p><button>Start with one</button></div><div><h3>Two loaves</h3><p class="price">£10 a week</p><p class="about">Our most popular plan. Feeds a family, or freezes well.</p><button>Start with two</button></div><div><h3>Bakery box</h3><p class="price">£18 a week</p><p class="about">Two loaves, four pastries and a surprise from the baker.</p><button>Start with a box</button></div></div>
+</section>
+</div>
 </main>
-<footer class="foot"><div class="wrap"><p>Loaf Bread Club. Delivering in Bristol, Bath and Cardiff.</p></div></footer>
+<footer class="foot wrap">Loaf Bread Club. Delivering in Bristol, Bath and Cardiff.</footer>
 </body>
 </html>

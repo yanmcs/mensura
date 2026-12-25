@@ -1,6 +1,6 @@
 ---
 name: big-tech-ui-designer
-description: Design and check web UI using the published layout rules of Apple HIG, Google Material 3, Microsoft Fluent 2, IBM Carbon, Atlassian and Ant Design. Use whenever you create, restyle or review a web page, component, landing page, dashboard, admin panel or app screen, and whenever the user says a UI looks cramped, misaligned, inconsistent, ugly or broken on mobile. Picks one system for the project, writes DESIGN.md and design tokens, then screenshots the rendered page at phone, tablet and desktop widths and fixes what is wrong. Don't use for backend work, native mobile code, print or logo design.
+description: Apply and check UI layout guidelines from Apple HIG, Google Material 3, Microsoft Fluent 2, IBM Carbon, Atlassian and Ant Design, covering visual hierarchy, spacing, grid, alignment, type scale, control sizes, touch targets, breakpoints and consistency. Use whenever you build, change, audit or review web UI, set up design tokens or DESIGN.md, or answer what a design system recommends, and whenever the user says a UI is cramped, misaligned, inconsistent, hard to scan or broken on mobile. Measures the rendered page at phone, tablet and desktop widths. Not for visual style (picking colours, fonts, illustration or branding), backend work or native mobile code.
 license: MIT
 compatibility: The page checker needs Node 22+ and a Chromium browser. Without them, use any browser tool you have.
 ---
@@ -9,11 +9,18 @@ compatibility: The page checker needs Node 22+ and a Chromium browser. Without t
 
 Interfaces look off mostly because spacing, sizes and alignment were chosen one element at a time. This skill replaces those guesses with one published system, written down once in the project and checked against the rendered page.
 
+**Scope: structure, not style.** It covers hierarchy, spacing, grouping, grid, alignment, type scale, control sizes, breakpoints, readability and consistency. It does not make pages prettier. Leave colours, typefaces, imagery, decoration and wording as they are unless the user asks. The one exception is text that fails contrast: move it to the nearest shade that passes. Unstyled browser defaults, such as a plain blue link, are a style choice too: mention them, don't restyle them.
+
 Paths below are relative to this skill's folder.
 
 ## 1. Read the project first
 
-**Asked only for a review or an opinion?** Change no files. Do step 4 without the fixes, report what you found, and offer the setup in step 2.
+Some requests change no files:
+
+- **A question about guidelines** ("what does Material say about touch targets?"): answer from the matching reference, quote the value and link its source. Say so when the reference lists it as not published or as our suggestion. For a comparison, open the references of the systems the user named, not the one step 2 would pick.
+- **A review or audit:** measure against the project's own system. If it has none, pick one from the table in step 2 to compare with and pass its scale to the checker. Do step 4 without the fixes, report as in step 5 and offer the setup in step 2.
+
+For everything else, look for what the project already has:
 
 - **`DESIGN.md` exists:** read it, follow it, and go to step 3. Never overwrite it. If it lacks something you need, add that part. If it is about something else, such as software architecture, leave it alone, use `DESIGN-UI.md` instead, and use that name wherever this skill says `DESIGN.md`.
 - **The project already uses a design system or its own tokens** (antd, Fluent UI, Carbon, MUI, Atlaskit, shadcn, a Tailwind theme, CSS variables): that is the system. Skip choosing, keep its values and names, and do only the "Write it down" part of step 2. Read a reference below only if it matches.
@@ -37,11 +44,11 @@ Read the reference for the chosen system. Open the second one only when the firs
 
 Apple's guidance is strong on hierarchy, grouping and touch, but it publishes almost no web spacing numbers. That is why it advises here and does not own the tokens.
 
-No system covers everything a web page needs, such as section spacing or page width. Each reference lists those holes under "Not published", with suggested defaults that are clearly ours. For a landing page in particular, Material supplies the scale, and the hero and section rhythm are your decision.
+No system covers everything a web page needs, such as section spacing or page width. Each reference lists those holes under "Not published", with suggested defaults that are clearly ours.
 
 If two rows fit equally well, take the higher one, say which you chose and why in one sentence, and carry on.
 
-**Take the structure, not the brand.** Use the system's spacing, grid, type steps and control sizes. Keep the project's own colours, typeface and personality; if it has none, choose some that suit the subject. The result should not look like a Google or IBM product page unless the user asks for that.
+**Take the structure, not the brand.** Use the system's spacing, grid, type steps and control sizes, not its colours or font. If a new project has no style yet, use a system font, neutral greys and one accent colour, and tell the user that styling is theirs to decide.
 
 ### Write it down
 
@@ -63,7 +70,7 @@ Settle these before writing markup, because they are expensive to fix later:
 - **One job per screen.** Decide what the eye should reach first, second and third. Give the first the most size, weight or space, and only one of them.
 - **Spacing shows grouping.** Space inside a group is smaller than space between groups. If everything is 16px apart, nothing is grouped.
 - **One set of edges.** Header, content and footer share the same container width and side margins. Every block starts on a column line or on the edge of the block above it.
-- **Few sizes, clearly different.** Three or four text sizes on a screen are usually enough, but make the steps obvious. When a title, a date and a price all look alike, nothing leads. On a landing page the main heading should dominate, so it may go above the system's largest size: add one fluid token for it, such as `--text-hero`.
+- **Few sizes, clearly different.** Three or four text sizes on a screen are usually enough, but make the steps obvious. When a title, a date and a price all look alike, nothing leads. Sizes follow the heading order: an h1 is never smaller than an h2.
 - **Equal things look equal.** Controls in a row share a height. Cards in a row share padding, radius and a baseline for their actions.
 - **Phone layout is a decision, not a shrink.** Decide what stacks, what scrolls inside its own container, and what moves into a menu.
 
@@ -97,12 +104,17 @@ Then **open every screenshot** (long pages are cut into numbered slices, and a f
 3. Do the left edges line up from header to footer? Do controls in a row share a height and a centre line?
 4. Is anything cramped against a border or the edge of a coloured block, or stranded in a large empty area?
 5. At 375px, is it a layout someone designed? Look for squeezed columns, one-word lines and wrapped buttons.
-6. Does it look like this project, or like a template?
+6. Can you name the rule behind every difference in size, weight and space? A difference with no reason is noise.
+7. Are the colours, fonts, images and wording the same as before, apart from contrast fixes?
 
-Fix the cause in the shared token or component, not one instance, then run it again. Stop when the audit is clean or each remaining finding has a reason, and the screenshots pass all six questions. If the same problem survives three rounds, the layout is wrong: change the structure instead of nudging pixels.
+Fix the cause in the shared token or component, not one instance, then run it again. Stop when the audit is clean or each remaining finding has a reason, and the screenshots pass every question. If the same problem survives three rounds, the layout is wrong: change the structure instead of nudging pixels.
 
 Findings are evidence, not orders. A third-party widget or a deliberate optical adjustment can stay. Never widen the scale just to silence the checker.
 
 ## 5. Report
 
-Say which system is in use, what you changed, which widths you looked at, and any finding you left and why. If you could not render the page, say plainly that the visual check was not done. Do not imply it passed.
+Order findings by how much they hurt: broken or unreachable, hard to read or tap, unclear hierarchy, weak grouping or alignment, then inconsistency. For each, give the place, the measured value, the rule and which system it comes from, and the fix or the change you made:
+
+> `.order .meta`: 11px at 1.9:1 contrast. WCAG AA asks for 4.5:1. Now 14px `--ink-soft`, 5.6:1.
+
+Mark a rule as your own judgement when no system states it. Also say which system is in use, which widths you looked at, and any finding you left and why. If you could not render the page, say plainly that the visual check was not done. Do not imply it passed.

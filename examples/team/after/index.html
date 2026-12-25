@@ -5,348 +5,129 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Team members</title>
 <style>
-/* Tokens: see DESIGN.md. Breakpoints 576, 768, 992 and 1200 are written literally in @media. */
-:root {
-  --space-xxs: 4px;
-  --space-xs: 8px;
-  --space-sm: 12px;
-  --space-md: 16px;
-  --space-lg: 24px;
-  --space-xl: 32px;
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
-  --text-sm: 12px;
-  --leading-sm: 20px;
-  --text-base: 14px;
-  --leading-base: 22px;
-  --text-lg: 16px;
-  --leading-lg: 24px;
-  --text-h4: 20px;
-  --leading-h4: 28px;
-  --text-h3: 24px;
-  --leading-h3: 32px;
-  --control: 44px;
-  --control-text: var(--text-lg);
-  --nav-item: 44px;
-  --cell-inline: var(--space-xs);
-  --page-margin: var(--space-md);
-  --header-height: 64px;
-  --sider-width: 200px;
-  --search-width: 320px;
-  --container-page: 1200px;
+/* Spacing, type, radius and control sizes follow Ant Design. See DESIGN.md. */
+:root{
+  --space-xxs:4px;--space-xs:8px;--space-sm:12px;--space-md:16px;--space-lg:24px;--space-xl:32px;
+  --radius-sm:4px;--radius-md:6px;--radius-lg:8px;
+  --text-sm:12px;--leading-sm:20px;
+  --text-base:14px;--leading-base:22px;
+  --text-lg:16px;--leading-lg:24px;
+  --text-h3:24px;--leading-h3:32px;
+  --control:44px;--nav-item:44px;--header:48px; /* touch sizes, reduced from 992px up */
+  --control-text:var(--text-lg); /* iOS zooms into fields smaller than 16px */
+  --page-margin:var(--space-md);
+  --sider:200px;--field:336px;--container:1168px;
+  --ink:#333;--ink-soft:#707070;--line:#ddd;--control-line:#767676;
+}
+*{box-sizing:border-box}
+body{margin:0;font:var(--text-base)/var(--leading-base) Arial,sans-serif;color:var(--ink);background:#fff}
+h1,h2{margin:0}
+h1{font-size:var(--text-h3);line-height:var(--leading-h3)}
+h2{font-size:var(--text-lg);line-height:var(--leading-lg)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #4b50c9;outline-offset:2px}
 
-  --color-brand: #4b50c9;
-  --color-brand-dark: #2b2f77;
-  --color-brand-tint: #dcdcf0;
-  --color-on-brand: #fff;
-  --color-on-brand-muted: #c9caf0;
-  --color-surface: #fff;
-  --color-surface-muted: #f6f6fa;
-  --color-text: #26273b;
-  --color-text-muted: #5c5e78;
-  --color-line: #e0e0ea;
-  --color-control-line: #85879f;
-  --color-active: #1d6b34;
-  --color-active-tint: #e4f5e4;
-  --color-pending: #7d5200;
-  --color-pending-tint: #fff4d6;
-  --color-danger: #b3261e;
-  --color-danger-tint: #fdeeed;
-}
-@media (min-width: 768px) {
-  :root {
-    --control: 32px;
-    --control-text: var(--text-base);
-    --nav-item: 40px;
-    --page-margin: var(--space-lg);
-  }
-}
-/* A large touch screen still needs finger-sized controls. */
-@media (min-width: 768px) and (pointer: coarse) {
-  :root { --control: 44px; --control-text: var(--text-lg); --nav-item: 44px; }
-}
-@media (min-width: 1200px) {
-  :root { --cell-inline: var(--space-md); }
-}
+.nav{background:#2b2f77;color:#fff;padding:0 var(--page-margin);height:var(--header);display:flex;align-items:center;gap:var(--space-md)}
+.nav b{font-size:var(--text-lg);line-height:var(--leading-lg);margin-right:auto}
+.nav a{color:#c9caf0;text-decoration:none;line-height:var(--nav-item)}
+.nav a:hover{color:#fff}
+.nav a:focus-visible{outline-color:#fff;outline-offset:-2px}
 
-*, *::before, *::after { box-sizing: border-box; }
-body {
-  margin: 0;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  font: var(--text-base)/var(--leading-base) -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  color: var(--color-text);
-  background: var(--color-surface);
-}
-h1, h2, dl, dd { margin: 0; }
-h1 { font-size: var(--text-h3); line-height: var(--leading-h3); font-weight: 600; }
-h2 { font-size: var(--text-h4); line-height: var(--leading-h4); font-weight: 600; }
-a { color: inherit; text-decoration: none; }
-:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.side{display:flex;overflow-x:auto;padding:var(--space-xxs) var(--space-xxs);background:#f1f1f6}
+.side a{flex:none;padding:0 var(--space-sm);line-height:var(--nav-item);color:var(--ink);text-decoration:none;border-radius:var(--radius-sm)}
+.side a:hover{background:#e7e7f3}
+.side a.on{background:#dcdcf0}
+.side a:focus-visible{outline-offset:-2px}
 
-/* Product header */
-.topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0 var(--space-xs);
-  min-height: var(--header-height);
-  padding-inline: var(--page-margin) var(--space-xs);
-  background: var(--color-brand-dark);
-  color: var(--color-on-brand);
-}
-.topbar b { font-size: var(--text-lg); line-height: var(--leading-lg); font-weight: 600; }
-.topbar nav { display: flex; }
-.topbar a {
-  display: flex;
-  align-items: center;
-  min-height: var(--control);
-  padding-inline: var(--space-xs);
-  border-radius: var(--radius-md);
-  color: var(--color-on-brand-muted);
-}
-.topbar a:hover { color: var(--color-on-brand); background: var(--color-brand); }
-.topbar a:focus-visible { outline-color: var(--color-on-brand); outline-offset: -2px; }
+.main{min-width:0;max-width:calc(var(--container) + 2*var(--page-margin));padding:var(--space-lg) var(--page-margin) var(--space-xl);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-xl);align-content:start}
+.group{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-md)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-md)}
 
-/* Settings navigation: a scrolling strip, then a side column from 992 */
-.shell { flex: 1; display: flex; flex-direction: column; }
-.sections {
-  display: flex;
-  gap: var(--space-xxs);
-  overflow-x: auto;
-  padding: var(--space-xs) var(--space-xxs);
-  background: var(--color-surface-muted);
-  border-bottom: 1px solid var(--color-line);
+button,input,select{height:var(--control);font:inherit;color:var(--ink);border:1px solid var(--control-line);border-radius:var(--radius-md)}
+button{flex:none;padding:0 var(--space-md);background:#efefef;white-space:nowrap;cursor:pointer}
+button:hover{background:#e5e5e5}
+button.primary{background:#4b50c9;border-color:#4b50c9;color:#fff}
+button.primary:hover{background:#4348b8}
+input,select{font-size:var(--control-text);background:#fff}
+input{flex:1;min-width:0;max-width:var(--field);padding:0 var(--space-sm)}
+select{padding:0 var(--space-xs)}
+.bar{display:flex;gap:var(--space-xs)}
+
+.stats{border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--space-sm) var(--space-md);display:grid;gap:var(--space-xs)}
+.stats div{display:grid;grid-template-columns:64px 1fr;align-items:baseline}
+.stats b{font-size:var(--text-lg);line-height:var(--leading-lg)}
+
+.table{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:var(--space-sm);text-align:left}
+th{background:#f7f7f7;font-size:var(--text-sm);line-height:var(--leading-sm);color:var(--ink-soft);white-space:nowrap}
+td b{overflow-wrap:anywhere}
+td small{color:var(--ink-soft);font-size:var(--text-sm);line-height:var(--leading-sm);overflow-wrap:anywhere}
+th:last-child{width:1%} /* spare width goes to the data columns */
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.actions{display:flex;gap:var(--space-xs)}
+.tag{display:inline-block;background:#e4f5e4;color:#337a33;border-radius:var(--radius-sm);padding:0 var(--space-xs);font-size:var(--text-sm);line-height:var(--leading-sm)}
+.tag.p{background:#fff4d6;color:#896a18}
+
+/* Phone: each table row becomes a stacked block. ARIA roles in the markup keep the table semantics. */
+@media (max-width:767.98px){
+  table,tbody{display:block}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  tbody{border:1px solid var(--line);border-radius:var(--radius-lg)}
+  tbody tr{display:grid;grid-template-columns:2fr 3fr 2fr;gap:var(--space-sm) var(--space-xs);padding:var(--space-md)}
+  tbody tr+tr{border-top:1px solid var(--line)}
+  td{border:0;padding:0}
+  td:nth-child(1){grid-area:1/1/2/3}
+  td:nth-child(3){grid-area:1/3;justify-self:end}
+  td:nth-child(6){grid-column:1/-1}
+  td[data-label]::before{content:attr(data-label);display:block;font-size:var(--text-sm);line-height:var(--leading-sm);color:var(--ink-soft)}
 }
-.sections a {
-  flex: none;
-  display: flex;
-  align-items: center;
-  min-height: var(--nav-item);
-  padding-inline: var(--space-sm);
-  border-radius: var(--radius-md);
+@media (min-width:768px){
+  :root{--page-margin:var(--space-lg)}
+  .side{padding-inline:var(--space-sm)}
+  .nav{gap:var(--space-lg)}
+  .stats{border:0;border-radius:0;padding:0;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-md)}
+  .stats div{display:block;border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--space-sm) var(--space-md)}
+  .stats b{display:block}
 }
-.sections a:hover { background: var(--color-line); }
-.sections a:focus-visible { outline-offset: -2px; }
-.sections a[aria-current] { background: var(--color-brand-tint); color: var(--color-brand-dark); font-weight: 600; }
-
-.main {
-  flex: 1;
-  min-width: 0;
-  max-width: var(--container-page);
-  padding: var(--space-lg) var(--page-margin) var(--space-xl);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xl);
-}
-.overview { display: grid; gap: var(--space-md); }
-.members { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
-
-/* Seat and invite numbers: one list on phones, three cards from 768 */
-.stats { border: 1px solid var(--color-line); border-radius: var(--radius-lg); }
-.stats div { display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); padding: var(--space-xs) var(--space-md); }
-.stats div + div { border-top: 1px solid var(--color-line); }
-.stats dt { color: var(--color-text-muted); }
-.stats dd { font-size: var(--text-h4); line-height: var(--leading-h4); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
-
-/* Controls: one height everywhere */
-.input, .btn {
-  height: var(--control);
-  border: 1px solid var(--color-control-line);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  color: var(--color-text);
-  font: inherit;
-}
-.input { width: 100%; min-width: 0; padding-inline: var(--space-sm); font-size: var(--control-text); }
-.input::placeholder { color: var(--color-text-muted); opacity: 1; }
-.input:hover { border-color: var(--color-brand); }
-select.input {
-  appearance: none;
-  padding-right: var(--space-xl);
-  background: var(--color-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%235c5e78' stroke-width='1.5'%3E%3Cpath d='m2 4 4 4 4-4'/%3E%3C/svg%3E") no-repeat right var(--space-sm) center;
-}
-.btn { padding-inline: var(--space-md); font-weight: 500; white-space: nowrap; cursor: pointer; }
-.btn:hover { border-color: var(--color-brand); color: var(--color-brand); }
-.btn-primary, .btn-primary:hover { border-color: transparent; background: var(--color-brand); color: var(--color-on-brand); }
-.btn-primary:hover { background: var(--color-brand-dark); }
-.btn-remove:hover, .btn-remove:focus-visible { border-color: var(--color-danger); background: var(--color-danger-tint); color: var(--color-danger); }
-.btn:disabled, .input:disabled { opacity: .5; cursor: not-allowed; }
-
-.toolbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-xs); }
-.toolbar [type="search"] { grid-column: 1 / -1; }
-
-/* Members: one block per person on phones, a table from 768 */
-.table-wrap { border: 1px solid var(--color-line); border-radius: var(--radius-lg); overflow: hidden; }
-table { width: 100%; border-collapse: collapse; }
-td { overflow-wrap: anywhere; }
-.name { display: block; font-weight: 600; }
-.email { display: block; font-size: var(--text-sm); line-height: var(--leading-sm); color: var(--color-text-muted); }
-.num { font-variant-numeric: tabular-nums; }
-.tag { display: inline-block; padding-inline: var(--space-xs); border-radius: var(--radius-sm); font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: 500; white-space: nowrap; background: var(--color-active-tint); color: var(--color-active); }
-.tag-pending { background: var(--color-pending-tint); color: var(--color-pending); }
-.actions-row { display: flex; gap: var(--space-xs); }
-
-@media (max-width: 767.98px) {
-  table, tbody, td { display: block; }
-  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  tbody tr {
-    display: grid;
-    grid-template-columns: 2fr 3fr 2fr;
-    gap: var(--space-sm) var(--space-xs);
-    padding: var(--space-md);
-  }
-  tbody tr + tr { border-top: 1px solid var(--color-line); }
-  td { padding: 0; }
-  td[data-label]::before { content: attr(data-label); display: block; font-size: var(--text-sm); line-height: var(--leading-sm); color: var(--color-text-muted); }
-  .member { grid-area: 1 / 1 / auto / span 2; }
-  .status { grid-area: 1 / 3; }
-  .status, td.num { justify-self: end; text-align: right; }
-  .actions { grid-column: 1 / -1; }
-  .actions .btn { flex: 1; }
-}
-
-@media (min-width: 576px) {
-  .toolbar { display: flex; }
-  .toolbar .input { flex: none; width: auto; }
-  .toolbar [type="search"] { flex: 0 1 var(--search-width); }
-  .toolbar .btn-primary { margin-left: auto; }
-  .actions .btn { flex: none; }
-}
-
-@media (min-width: 768px) {
-  .topbar { justify-content: flex-start; column-gap: var(--space-lg); }
-  .sections { padding-inline: var(--space-sm); }
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-md); border: 0; }
-  .stats div { flex-direction: column-reverse; justify-content: flex-end; align-items: flex-start; gap: 0; padding: var(--space-md); border: 1px solid var(--color-line); border-radius: var(--radius-lg); }
-  th, td { padding: var(--space-sm) var(--cell-inline); text-align: left; vertical-align: middle; }
-  th { font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: 600; color: var(--color-text-muted); background: var(--color-surface-muted); white-space: nowrap; }
-  :is(th, td):first-child { padding-left: var(--space-md); }
-  :is(th, td):last-child { padding-right: var(--space-md); }
-  tbody tr { border-top: 1px solid var(--color-line); }
-  tbody tr:hover { background: var(--color-surface-muted); }
-  .role, .last { white-space: nowrap; }
-  th.num, td.num { text-align: right; }
-  .actions { width: 1px; }
-}
-
-@media (min-width: 992px) {
-  .shell { flex-direction: row; }
-  .sections { flex: none; flex-direction: column; width: var(--sider-width); padding: var(--space-md) var(--space-sm); border-bottom: 0; border-right: 1px solid var(--color-line); }
-  .main { padding-inline: var(--space-xl); }
+@media (min-width:992px){
+  :root{--control:32px;--nav-item:40px;--header:64px;--control-text:var(--text-base)}
+  body{display:grid;grid-template:var(--header) 1fr/var(--sider) minmax(0,1fr);min-height:100vh}
+  .nav{grid-column:1/-1}
+  /* Brand fills the sidebar column, so the first link starts on the content's left edge. */
+  .nav b{width:calc(var(--sider) - var(--space-lg));margin-right:0}
+  .side{flex-direction:column;padding:var(--space-lg) var(--space-sm)}
 }
 </style>
 </head>
 <body>
-<header class="topbar">
-  <b>Tidewater</b>
-  <nav aria-label="Main"><a href="#">Projects</a><a href="#">Reports</a><a href="#">Settings</a></nav>
-</header>
-<div class="shell">
-  <nav class="sections" aria-label="Settings">
-    <a href="#">General</a>
-    <a href="#" aria-current="page">Team members</a>
-    <a href="#">Billing</a>
-    <a href="#">Notifications</a>
-    <a href="#">Integrations</a>
-    <a href="#">Audit log</a>
-  </nav>
-  <main class="main">
-    <div class="overview">
-      <h1>Team members</h1>
-      <dl class="stats">
-        <div><dt>seats used</dt><dd>8 of 10</dd></div>
-        <div><dt>invites waiting for a reply</dt><dd>2</dd></div>
-        <div><dt>admins</dt><dd>3</dd></div>
-      </dl>
-    </div>
-    <section class="members" aria-labelledby="members-title">
-      <h2 id="members-title">Everyone in Tidewater</h2>
-      <div class="toolbar">
-        <input class="input" type="search" placeholder="Search by name or email" aria-label="Search by name or email">
-        <select class="input" aria-label="Role"><option>All roles</option><option>Admin</option><option>Editor</option><option>Viewer</option></select>
-        <button type="button" class="btn btn-primary">Invite someone</button>
-      </div>
-      <div class="table-wrap">
-        <!-- Explicit roles: the phone layout changes display, which would otherwise drop table semantics. -->
-        <table role="table" aria-labelledby="members-title">
-          <thead role="rowgroup">
-          <tr role="row"><th role="columnheader">Name</th><th role="columnheader">Role</th><th role="columnheader">Status</th><th role="columnheader">Last active</th><th role="columnheader" class="num">Projects</th><th role="columnheader"><span class="sr-only">Actions</span></th></tr>
-          </thead>
-          <tbody role="rowgroup">
-          <tr role="row">
-            <td role="cell" class="member"><span class="name">Amara Osei</span><span class="email">amara@tidewater.example</span></td>
-            <td role="cell" class="role" data-label="Role">Admin</td>
-            <td role="cell" class="status"><span class="tag">Active</span></td>
-            <td role="cell" class="last" data-label="Last active">2 minutes ago</td>
-            <td role="cell" class="num" data-label="Projects">14</td>
-            <td role="cell" class="actions"><div class="actions-row"><button type="button" class="btn" aria-label="Edit Amara Osei">Edit</button><button type="button" class="btn btn-remove" aria-label="Remove Amara Osei">Remove</button></div></td>
-          </tr>
-          <tr role="row">
-            <td role="cell" class="member"><span class="name">Jonas Lindqvist</span><span class="email">jonas@tidewater.example</span></td>
-            <td role="cell" class="role" data-label="Role">Admin</td>
-            <td role="cell" class="status"><span class="tag">Active</span></td>
-            <td role="cell" class="last" data-label="Last active">1 hour ago</td>
-            <td role="cell" class="num" data-label="Projects">9</td>
-            <td role="cell" class="actions"><div class="actions-row"><button type="button" class="btn" aria-label="Edit Jonas Lindqvist">Edit</button><button type="button" class="btn btn-remove" aria-label="Remove Jonas Lindqvist">Remove</button></div></td>
-          </tr>
-          <tr role="row">
-            <td role="cell" class="member"><span class="name">Priya Raman</span><span class="email">priya@tidewater.example</span></td>
-            <td role="cell" class="role" data-label="Role">Editor</td>
-            <td role="cell" class="status"><span class="tag">Active</span></td>
-            <td role="cell" class="last" data-label="Last active">Yesterday</td>
-            <td role="cell" class="num" data-label="Projects">11</td>
-            <td role="cell" class="actions"><div class="actions-row"><button type="button" class="btn" aria-label="Edit Priya Raman">Edit</button><button type="button" class="btn btn-remove" aria-label="Remove Priya Raman">Remove</button></div></td>
-          </tr>
-          <tr role="row">
-            <td role="cell" class="member"><span class="name">Mateo Vidal</span><span class="email">mateo@tidewater.example</span></td>
-            <td role="cell" class="role" data-label="Role">Editor</td>
-            <td role="cell" class="status"><span class="tag tag-pending">Invited</span></td>
-            <td role="cell" class="last" data-label="Last active">Never</td>
-            <td role="cell" class="num" data-label="Projects">0</td>
-            <td role="cell" class="actions"><div class="actions-row"><button type="button" class="btn" aria-label="Edit Mateo Vidal">Edit</button><button type="button" class="btn btn-remove" aria-label="Remove Mateo Vidal">Remove</button></div></td>
-          </tr>
-          <tr role="row">
-            <td role="cell" class="member"><span class="name">Hana Sato</span><span class="email">hana@tidewater.example</span></td>
-            <td role="cell" class="role" data-label="Role">Viewer</td>
-            <td role="cell" class="status"><span class="tag">Active</span></td>
-            <td role="cell" class="last" data-label="Last active">3 days ago</td>
-            <td role="cell" class="num" data-label="Projects">2</td>
-            <td role="cell" class="actions"><div class="actions-row"><button type="button" class="btn" aria-label="Edit Hana Sato">Edit</button><button type="button" class="btn btn-remove" aria-label="Remove Hana Sato">Remove</button></div></td>
-          </tr>
-          <tr role="row">
-            <td role="cell" class="member"><span class="name">Noor Haddad</span><span class="email">noor@tidewater.example</span></td>
-            <td role="cell" class="role" data-label="Role">Admin</td>
-            <td role="cell" class="status"><span class="tag">Active</span></td>
-            <td role="cell" class="last" data-label="Last active">5 hours ago</td>
-            <td role="cell" class="num" data-label="Projects">7</td>
-            <td role="cell" class="actions"><div class="actions-row"><button type="button" class="btn" aria-label="Edit Noor Haddad">Edit</button><button type="button" class="btn btn-remove" aria-label="Remove Noor Haddad">Remove</button></div></td>
-          </tr>
-          <tr role="row">
-            <td role="cell" class="member"><span class="name">Callum Reid</span><span class="email">callum@tidewater.example</span></td>
-            <td role="cell" class="role" data-label="Role">Viewer</td>
-            <td role="cell" class="status"><span class="tag tag-pending">Invited</span></td>
-            <td role="cell" class="last" data-label="Last active">Never</td>
-            <td role="cell" class="num" data-label="Projects">0</td>
-            <td role="cell" class="actions"><div class="actions-row"><button type="button" class="btn" aria-label="Edit Callum Reid">Edit</button><button type="button" class="btn btn-remove" aria-label="Remove Callum Reid">Remove</button></div></td>
-          </tr>
-          <tr role="row">
-            <td role="cell" class="member"><span class="name">Ewa Nowak</span><span class="email">ewa@tidewater.example</span></td>
-            <td role="cell" class="role" data-label="Role">Editor</td>
-            <td role="cell" class="status"><span class="tag">Active</span></td>
-            <td role="cell" class="last" data-label="Last active">Last week</td>
-            <td role="cell" class="num" data-label="Projects">5</td>
-            <td role="cell" class="actions"><div class="actions-row"><button type="button" class="btn" aria-label="Edit Ewa Nowak">Edit</button><button type="button" class="btn btn-remove" aria-label="Remove Ewa Nowak">Remove</button></div></td>
-          </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-  </main>
+<div class="nav"><b>Tidewater</b><a href="#">Projects</a><a href="#">Reports</a><a href="#">Settings</a></div>
+<div class="side"><a href="#">General</a><a href="#" class="on">Team members</a><a href="#">Billing</a><a href="#">Notifications</a><a href="#">Integrations</a><a href="#">Audit log</a></div>
+<div class="main">
+<div class="group">
+<div class="head"><h1>Team members</h1><button class="primary">Invite someone</button></div>
+<div class="stats"><div><b>8 of 10</b>seats used</div><div><b>2</b>invites waiting for a reply</div><div><b>3</b>admins</div></div>
+</div>
+<div class="group">
+<h2>Everyone in Tidewater</h2>
+<div class="bar"><input aria-label="Search by name or email" placeholder="Search by name or email"><select aria-label="Role"><option>All roles</option><option>Admin</option><option>Editor</option><option>Viewer</option></select></div>
+<div class="table">
+<table role="table">
+<thead role="rowgroup">
+<tr role="row"><th role="columnheader">Name</th><th role="columnheader">Role</th><th role="columnheader">Status</th><th role="columnheader">Last active</th><th role="columnheader" class="num">Projects</th><th role="columnheader" aria-label="Actions"></th></tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row"><td role="cell"><b>Amara Osei</b><br><small>amara@tidewater.example</small></td><td role="cell" data-label="Role">Admin</td><td role="cell"><span class="tag">Active</span></td><td role="cell" data-label="Last active">2 minutes ago</td><td role="cell" class="num" data-label="Projects">14</td><td role="cell"><div class="actions"><button>Edit</button><button>Remove</button></div></td></tr>
+<tr role="row"><td role="cell"><b>Jonas Lindqvist</b><br><small>jonas@tidewater.example</small></td><td role="cell" data-label="Role">Admin</td><td role="cell"><span class="tag">Active</span></td><td role="cell" data-label="Last active">1 hour ago</td><td role="cell" class="num" data-label="Projects">9</td><td role="cell"><div class="actions"><button>Edit</button><button>Remove</button></div></td></tr>
+<tr role="row"><td role="cell"><b>Priya Raman</b><br><small>priya@tidewater.example</small></td><td role="cell" data-label="Role">Editor</td><td role="cell"><span class="tag">Active</span></td><td role="cell" data-label="Last active">Yesterday</td><td role="cell" class="num" data-label="Projects">11</td><td role="cell"><div class="actions"><button>Edit</button><button>Remove</button></div></td></tr>
+<tr role="row"><td role="cell"><b>Mateo Vidal</b><br><small>mateo@tidewater.example</small></td><td role="cell" data-label="Role">Editor</td><td role="cell"><span class="tag p">Invited</span></td><td role="cell" data-label="Last active">Never</td><td role="cell" class="num" data-label="Projects">0</td><td role="cell"><div class="actions"><button>Edit</button><button>Remove</button></div></td></tr>
+<tr role="row"><td role="cell"><b>Hana Sato</b><br><small>hana@tidewater.example</small></td><td role="cell" data-label="Role">Viewer</td><td role="cell"><span class="tag">Active</span></td><td role="cell" data-label="Last active">3 days ago</td><td role="cell" class="num" data-label="Projects">2</td><td role="cell"><div class="actions"><button>Edit</button><button>Remove</button></div></td></tr>
+<tr role="row"><td role="cell"><b>Noor Haddad</b><br><small>noor@tidewater.example</small></td><td role="cell" data-label="Role">Admin</td><td role="cell"><span class="tag">Active</span></td><td role="cell" data-label="Last active">5 hours ago</td><td role="cell" class="num" data-label="Projects">7</td><td role="cell"><div class="actions"><button>Edit</button><button>Remove</button></div></td></tr>
+<tr role="row"><td role="cell"><b>Callum Reid</b><br><small>callum@tidewater.example</small></td><td role="cell" data-label="Role">Viewer</td><td role="cell"><span class="tag p">Invited</span></td><td role="cell" data-label="Last active">Never</td><td role="cell" class="num" data-label="Projects">0</td><td role="cell"><div class="actions"><button>Edit</button><button>Remove</button></div></td></tr>
+<tr role="row"><td role="cell"><b>Ewa Nowak</b><br><small>ewa@tidewater.example</small></td><td role="cell" data-label="Role">Editor</td><td role="cell"><span class="tag">Active</span></td><td role="cell" data-label="Last active">Last week</td><td role="cell" class="num" data-label="Projects">5</td><td role="cell"><div class="actions"><button>Edit</button><button>Remove</button></div></td></tr>
+</tbody>
+</table>
+</div>
+</div>
 </div>
 </body>
 </html>

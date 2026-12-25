@@ -251,7 +251,7 @@
     const need = size >= 24 || (size >= 18.66 && Number(css.fontWeight) >= 700) ? 3 : 4.5
     if (ratio < need) add('contrast', `${(Math.floor(ratio * 10) / 10).toFixed(1)}:1, needs ${need}:1`, el)
   }
-  if (unchecked) notes.push(`${unchecked} text(s) sit over an image, gradient or overlay: judge their contrast by eye`)
+  if (unchecked) notes.push(`${unchecked} text(s) overlap an image, gradient, overlay or scrolled-away area: judge their contrast by eye`)
 
   // 8. Siblings that nearly line up: 1 to 3px off, and not deliberately centred or matched on the other edge
   const near = (a, b) => { const d = Math.abs(a - b); return d >= 0.9 && d <= 3.1 }
