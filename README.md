@@ -90,7 +90,7 @@ claude plugin install mensura@yanmcs
 
 </details>
 
-The page checker needs Node 22 or later and Chrome, Chromium or Edge. So far the skill's results have only been tested with Claude.
+The page checker needs Node 22 or later and Chrome, Chromium or Edge. The skill's results have been tested with Claude and with Gemini in Antigravity. In Codex, only the installation has been tested.
 
 ## Use
 
