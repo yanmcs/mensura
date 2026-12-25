@@ -6,9 +6,9 @@ The rules come from Apple, Google, Microsoft, IBM, Atlassian and Ant. The agent 
 
 It works on structure, not style. It won't restyle your pages: colours, fonts, images and wording stay as they are, except text too pale to read.
 
-[![Hierarchy, spacing, alignment and contrast measured on two pages, before and after](docs/media/guidelines.gif)](https://cdn.jsdelivr.net/gh/yanmcs/big-tech-ui-designer@main/docs/media/guidelines.mp4)
+[![Hierarchy, spacing, alignment and contrast measured on two pages, before and after](docs/media/guidelines.gif)](https://cdn.jsdelivr.net/gh/yanmcs/big-tech-ui-designer@c1a9f688dcff382d690326999617ed99ab3db6c6/docs/media/guidelines.mp4)
 
-<sub>Measured on two sample pages, before and after one request each. [Watch as video](https://cdn.jsdelivr.net/gh/yanmcs/big-tech-ui-designer@main/docs/media/guidelines.mp4)</sub>
+<sub>Measured on two sample pages, before and after one request each. [Watch as video](https://cdn.jsdelivr.net/gh/yanmcs/big-tech-ui-designer@c1a9f688dcff382d690326999617ed99ab3db6c6/docs/media/guidelines.mp4)</sub>
 
 [Install](#install) · [What it can do](#what-it-can-do) · [What you can ask](#what-you-can-ask) · [The guidelines, measured](#the-guidelines-measured) · [Sample answers](#sample-answers) · [How it works](#how-it-works) · [Page checker](#the-page-checker) · [Sources](#where-the-numbers-come-from)
 
